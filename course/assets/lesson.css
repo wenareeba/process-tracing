@@ -183,6 +183,17 @@ tr.key td:last-child { color: var(--accent); font-weight: 600; }
 .degree[data-level="none"] .degree-out b { color: var(--amber); }
 @media (max-width: 760px) { .seg { display: grid; width: 100%; } .seg button { padding: .55rem .5rem; font-size: .82rem; } }
 
+/* updating calculator */
+.updater { margin: 2.5rem 0 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; font-family: var(--sans); }
+.updater > .label { color: var(--accent); }
+.up-row { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem; gap: .2rem .8rem; align-items: center; margin: .9rem 0 0; }
+.up-row label { grid-column: 1 / -1; font-size: .88rem; color: var(--ink-2); }
+.up-row input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+.up-row output { font-family: var(--mono); font-size: .9rem; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.up-out { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .92rem; }
+.up-out p { margin: 0 0 .6rem; }
+.up-out b { font-weight: 600; margin-right: .35rem; }
+.up-note { color: var(--muted); font-size: .82rem; }
 /* evidence sorter */
 .sorter { margin: 2.5rem 0 1rem; padding: 1.5rem; background: var(--accent-wash); border-radius: 12px; font-family: var(--sans); }
 .sorter > .label { color: var(--accent); }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bayes card</title>
+<meta name="description" content="Process Tracing, reference card 5: priors, likelihoods, posteriors and the likelihood ratio, on one page.">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="mark" href="https://github.com/wenareeba/process-tracing">Process Tracing</a><span class="where">Reference card 5 of 8</span><nav class="links" aria-label="Course"><a href="https://github.com/wenareeba/process-tracing">Course home</a><a href="../lessons/0005-bayesian-updating.html">Lesson 5</a><a href="https://github.com/wenareeba/process-tracing/blob/main/bibliography/annotated-bibliography.md">Bibliography</a></nav><a class="pill" href="../lessons/0005-bayesian-updating.html">Open lesson 5</a></div></header>
+<header class="band band-card"><div class="card-band-in">
+  <p class="card-back"><a href="../lessons/0005-bayesian-updating.html">Back to lesson 5: Bayesian updating</a></p>
+  <p class="kicker"><span class="kno">Card 05 / 08</span>Process Tracing</p>
+  <h1>Bayes card</h1>
+  <p class="lede">The essentials from <a href="../lessons/0005-bayesian-updating.html">lesson 5</a>. "Bennett" is Bennett (2022); "Befani" is Befani (2020b); "F&amp;C" is the accepted manuscript of Fairfield and Charman (2017), cited by section.</p>
+</div></header>
+<main class="card-page">
+  <div class="card-grid">
+    <section>
+      <h2>Prior, likelihoods, posterior</h2>
+      <ul>
+        <li><strong>Prior</strong>: confidence before the evidence <span class="cite">Bennett p. 212</span></li>
+        <li><strong>Sensitivity</strong>: chance of the evidence if the theory is true <span class="cite">Befani p. 502</span></li>
+        <li><strong>Type I error</strong>: chance of the evidence if it is not <span class="cite">Befani p. 502</span></li>
+        <li><strong>Posterior</strong>: confidence after the evidence <span class="cite">Bennett p. 212</span></li>
+      </ul>
+      <h2>The formula</h2>
+      <p>Posterior = (Prior × Sensitivity) ÷ (Prior × Sensitivity + (1 − Prior) × Type I error) <span class="cite">Bennett p. 212, note 8</span></p>
+      <p>Odds form: posterior odds = likelihood ratio × prior odds. <span class="cite">Bennett p. 213, note 9</span></p>
+      <p>Example: prior 0.50, sensitivity 0.90, Type I error 0.10 gives 0.90. <span class="cite">Befani Table 1, p. 502</span></p>
+    </section>
+    <section>
+      <h2>What moves confidence</h2>
+      <ul>
+        <li>The likelihood ratio matters, not the absolute likelihood <span class="cite">Bennett p. 213</span></li>
+        <li>Consistent evidence can lower confidence if a rival fits it better <span class="cite">Bennett p. 215</span></li>
+        <li>Many weak pieces pointing one way can jointly be strong <span class="cite">Bennett p. 215</span></li>
+        <li>Six pieces at 0.6 and 0.4 take 0.5 to 0.92; ten pass 0.98 <span class="cite">Befani p. 511</span></li>
+        <li>Combining by multiplication assumes the pieces are independent <span class="cite">Befani p. 510</span></li>
+      </ul>
+      <h2>Setting priors and likelihoods</h2>
+      <ul>
+        <li>Equal priors, sensitivity checks, or crowd-sourcing <span class="cite">Bennett pp. 213 to 214</span></li>
+        <li>Inhabit the world of each hypothesis; relative likelihoods are easier <span class="cite">Bennett p. 214</span></li>
+        <li>Explanations mutually exclusive and exhaustive <span class="cite">Bennett p. 214</span></li>
+        <li>Compare with clearly delineated rivals, not an unspecified negation <span class="cite">F&amp;C introduction</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2>How far to formalise</h2>
+      <ul>
+        <li>Few applications so far <span class="cite">Bennett p. 211</span></li>
+        <li>Formalising all the evidence is tedious <span class="cite">Bennett p. 214</span></li><li>Formalise one or a few of the most discriminating pieces <span class="cite">Bennett pp. 215 and 216</span></li>
+        <li>Benefits: warrant, insights, transparency, better informal reasoning <span class="cite">Bennett pp. 215 to 216</span></li>
+        <li>Costs: assigning numbers, training, intractable beyond simple models <span class="cite">F&amp;C section 5.1</span></li>
+        <li>Moderate gains when evidence is complex and mixed, with a risk of arbitrary results; more value in locating disagreements and training intuition <span class="cite">F&amp;C section 5.2</span></li>
+        <li>Ranges of estimates give a range for the posterior <span class="cite">Befani Table 2, p. 504</span></li>
+        <li>For a favoured theory, distrust low estimates <span class="cite">Befani pp. 501 to 502 and 511</span></li>
+      </ul>
+      <p>Worksheet: <a href="https://github.com/wenareeba/process-tracing/blob/main/templates/updating-worksheet.md">updating worksheet</a></p>
+    </section>
+  </div>
+  <div class="card-sources">
+    <p><strong>Sources.</strong> Bennett, A. (2022). Process tracing for program evaluation. In <em>The case for case studies</em> (pp. 195 to 218). Cambridge University Press. https://doi.org/10.1017/9781108688253.010. Befani, B. (2020b). Diagnostic evaluation and Bayesian updating: Practical solutions to common problems. <em>Evaluation</em>, 26(4), 499 to 515. https://doi.org/10.1177/1356389020958213. Fairfield, T., and Charman, A. E. (2017). Explicit Bayesian analysis for process tracing: Guidelines, opportunities, and caveats. <em>Political Analysis</em>, 25(3), 363 to 380. https://doi.org/10.1017/pan.2017.14 (accepted manuscript read).</p>
+  </div>
+  <nav class="card-nav" aria-label="Cards"><a href="0004-rivals-card.html">Card 4</a><a href="../lessons/0005-bayesian-updating.html">Lesson 5</a><span>Card 6 follows lesson 6</span></nav>
+</main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

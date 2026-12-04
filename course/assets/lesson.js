@@ -12,7 +12,8 @@
    - Likelihood reasoning: <div data-lr> with two .seg[data-q=t|f] groups of buttons [data-v=hi|lo].
    - Factor placer: <div data-placer> with a question .seg[data-q] and .place-item[data-answer] items.
    - Tabs: <div data-tabs> with buttons [data-panel] and .tab-panel elements.
-   - Design chooser: <div data-chooser data-multi data-empty> with checkboxes [data-rec] and a .chooser-out element. */
+   - Design chooser: <div data-chooser data-multi data-empty> with checkboxes [data-rec] and a .chooser-out element.
+   - Updating calculator: <div data-updater> with range inputs [data-in=prior|sens|t1e|n], each followed by an <output>, and a .up-out element. */
 
 (function () {
   "use strict";
@@ -269,5 +270,23 @@
         : "<p>" + (ch.dataset.empty || "Tick at least one option.") + "</p>";
     }
     boxes.forEach(function (b) { b.addEventListener("change", draw); }); draw();
+  });
+  /* updating calculator: prior, sensitivity, Type I error and number of identical independent pieces; Bayes' theorem in odds form */
+  $$("[data-updater]").forEach(function (up) {
+    var ins = {}, out = $(".up-out", up);
+    $$("input[data-in]", up).forEach(function (i) { ins[i.dataset.in] = i; });
+    function v(k) { var i = ins[k]; return i ? Number(i.value) / (k === "n" ? 1 : 100) : (k === "n" ? 1 : 0.5); }
+    function f(x) { return x >= 0.9995 ? "above 0.999" : x < 0.0005 ? "below 0.001" : x.toFixed(3); }
+    function draw() {
+      var p = v("prior"), s = v("sens"), t = v("t1e"), n = v("n"), lr = s / t, nlr = (1 - s) / (1 - t);
+      $$("input[data-in]", up).forEach(function (i) { var o = i.nextElementSibling; if (o && o.tagName === "OUTPUT") o.textContent = i.dataset.in === "n" ? i.value : (Number(i.value) / 100).toFixed(2); });
+      var odds = p / (1 - p), post = odds * lr / (1 + odds * lr), postN = odds * Math.pow(lr, n) / (1 + odds * Math.pow(lr, n)), absent = odds * nlr / (1 + odds * nlr);
+      var dir = Math.abs(lr - 1) < 1e-9 ? "leaves" : lr > 1 ? "raises" : "lowers";
+      out.innerHTML = "<p><b>Likelihood ratio</b> " + lr.toFixed(2) + ". Finding the evidence " + dir + " confidence" + (dir === "leaves" ? " unchanged" : "") + ".</p>" +
+        "<p><b>Posterior if found</b> " + f(post) + "<br><b>Posterior if looked for and not found</b> " + f(absent) + "</p>" +
+        (n > 1 ? "<p><b>Posterior after " + n + " such pieces, all found</b> " + f(postN) + "<br><span class=\"up-note\">This assumes the pieces are independent of each other under each explanation.</span></p>" : "");
+    }
+    Object.keys(ins).forEach(function (k) { ins[k].addEventListener("input", draw); });
+    draw();
   });
 })();

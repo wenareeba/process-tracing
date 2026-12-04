@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bayesian updating</title>
+<meta name="description" content="Process Tracing, lesson 5: the Bayesian logic behind the tests, priors, likelihood ratios, posteriors, several pieces of evidence, and how far to formalise.">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="mark" href="https://github.com/wenareeba/process-tracing">Process Tracing</a><span class="where">Lesson 5 of 8</span><nav class="links" aria-label="Course"><a href="https://github.com/wenareeba/process-tracing">Course home</a><a href="0004-rival-explanations.html">Lesson 4</a><a href="https://github.com/wenareeba/process-tracing/blob/main/bibliography/annotated-bibliography.md">Bibliography</a></nav><a class="pill" href="../reference/0005-bayes-card.html">Reference card</a></div></header>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="band"><div class="band-in"><div class="band-col">
+    <p class="kicker"><span class="kno">05 / 08</span>Process Tracing</p>
+    <h1>Bayesian updating</h1>
+    <p class="lede">The four tests describe how far evidence should move our confidence. Bayesian logic says by how much. This lesson covers priors, likelihoods and posteriors, why the likelihood ratio does the work, what happens with several pieces of evidence, and how far it is worth putting numbers on any of it. Five short sections, a calculator, a sorter, eight questions and one update to work out.</p>
+    <div class="goal">
+      <span class="label">By the end of this lesson</span>
+      <p>You can state a prior, estimate how likely a piece of evidence is under an explanation and under its rivals, work out the posterior, and judge when the numbers are worth the effort.</p>
+    </div>
+</div></div></header>
+
+<div class="lesson">
+  <aside class="rail" aria-label="On this page">
+    <nav><p class="rail-h">Lesson 5 of 8</p><ol></ol></nav>
+  </aside>
+
+  <main class="main">
+    <details class="contents-strip"><summary>On this page</summary><ol></ol></details>
+
+    <h2 id="terms" data-short="Prior, likelihood, posterior"><span class="n">01</span>Probability as confidence</h2>
+    <p>In Bayesian analysis, probability is the degree of belief or confidence we place in alternative explanations. Bennett contrasts this with the frequentist idea of probability as how representative a sample is of a population <span class="pg">(Bennett 2022, p. 212)</span>. Three quantities carry the logic, with the likelihood split in two: the prior, our confidence in an explanation before the evidence; the likelihood of the evidence if the explanation is true and if it is false; and the posterior, our confidence after the evidence <span class="pg">(p. 212)</span>.</p>
+    <p>Befani names the two likelihoods in the language of diagnostic testing. Sensitivity is the probability of observing the evidence if the theory is true. Type I error is the probability of observing it if the theory is not true <span class="pg">(Befani 2020b, p. 502)</span>. With those names, Bayes' theorem in the form Bennett gives <span class="pg">(Bennett 2022, p. 212, note 8)</span> reads:</p>
+    <div class="definition">
+      <p>Posterior = (Prior × Sensitivity) ÷ (Prior × Sensitivity + (1 − Prior) × Type I error)</p>
+      <span class="pg">Bennett 2022, p. 212; Befani 2020b, p. 502</span>
+    </div>
+    <p>A row in Befani's Table 1 shows it at work: a prior of 0.50, a sensitivity of 0.90 and a Type I error of 0.10 give a posterior of 0.90 <span class="pg">(Befani 2020b, p. 502)</span>. In numbers, (0.50 × 0.90) ÷ (0.50 × 0.90 + 0.50 × 0.10) = 0.45 ÷ 0.50 = 0.90.</p>
+
+    <h2 id="ratio" data-short="The likelihood ratio"><span class="n">02</span>The ratio does the work</h2>
+    <p>Bennett treats the smoking gun and hoop tests of lesson 3 as points on a continuum. A likelihood can range from 0 to 1; dividing the likelihood under one explanation by the likelihood under an alternative gives a ratio from 0 to infinity. What matters is this relative likelihood, the "likelihood ratio", not the absolute likelihood of the evidence under one explanation <span class="pg">(Bennett 2022, pp. 212 to 213)</span>. The odds form of the theorem makes this plain: posterior odds equal the likelihood ratio times the prior odds <span class="pg">(p. 213, note 9)</span>.</p>
+    <p>Befani's running example, a claim that one organisation's knowledge product influenced another organisation's strategy, gives three observations with her own estimates and her own labels for the tests <span class="pg">(Befani 2020b, Box 1, p. 501)</span>. The last three columns were computed for this course, from a prior of 0.5.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Observation</th><th scope="col">Sensitivity</th><th scope="col">Type I error</th><th scope="col">Befani's label</th><th scope="col">Ratio</th><th scope="col">If found</th><th scope="col">If not found</th></tr></thead>
+        <tbody>
+          <tr><td>Broad alignment in content between the two documents</td><td>0.95</td><td>0.50</td><td>Hoop</td><td>1.9</td><td>0.655</td><td>0.091</td></tr>
+          <tr><td>Large amounts of matching text</td><td>0.50</td><td>0.05</td><td>Smoking gun</td><td>10.0</td><td>0.909</td><td>0.345</td></tr>
+          <tr><td>Confidential drafts shared before publication</td><td>0.70</td><td>0.15</td><td>Straw in the wind</td><td>4.7</td><td>0.824</td><td>0.261</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Observations, estimates and labels from Befani (2020b, Box 1, p. 501), paraphrased. Ratio, posterior if found and posterior if not found computed for this course from a prior of 0.5.</p>
+    <p>The table shows Bennett's asymmetry in numbers <span class="pg">(Bennett 2022, pp. 212 to 213)</span>. Failing the hoop cuts confidence from 0.5 to about 0.09, while passing it raises confidence only to about 0.66. Finding the smoking gun lifts confidence to about 0.91, while missing it lowers confidence only to about 0.35.</p>
+
+    <div class="updater" data-updater>
+      <span class="label">Try it: the updating calculator</span>
+      <p style="margin:0">Set a prior and the two likelihoods, and see the posterior if the evidence is found and if it is looked for and not found. The last slider shows what happens with several identical pieces, all found.</p>
+      <div class="up-row"><label for="up-prior">Prior: confidence before the evidence</label><input type="range" id="up-prior" data-in="prior" min="1" max="99" value="50"><output for="up-prior"></output></div>
+      <div class="up-row"><label for="up-sens">Sensitivity: chance of the evidence if the explanation holds</label><input type="range" id="up-sens" data-in="sens" min="1" max="99" value="90"><output for="up-sens"></output></div>
+      <div class="up-row"><label for="up-t1e">Type I error: chance of the evidence if it does not</label><input type="range" id="up-t1e" data-in="t1e" min="1" max="99" value="10"><output for="up-t1e"></output></div>
+      <div class="up-row"><label for="up-n">Number of identical pieces of evidence</label><input type="range" id="up-n" data-in="n" min="1" max="10" value="1"><output for="up-n"></output></div>
+      <div class="up-out" aria-live="polite"></div>
+    </div>
+    <p class="table-note">The calculator applies the odds form of Bayes' theorem (Bennett 2022, p. 213, note 9). It starts at the Table 1 row above (Befani 2020b, p. 502).</p>
+
+    <h2 id="priors" data-short="Priors and rivals"><span class="n">03</span>Priors, and what the explanation is compared with</h2>
+    <p>The prior in principle represents all our background knowledge from earlier research and experience. Where data are plentiful, priors can be well informed; in social science settings they usually are not <span class="pg">(Bennett 2022, p. 213)</span>. Bennett names three responses: uninformed priors, giving each explanation an equal prior, such as one third for three; rerunning the analysis under other priors to check whether the conclusions hold; and crowd-sourcing priors from experts or non-experts <span class="pg">(pp. 213 to 214)</span>. If the evidence is strong, the prior may not matter much, which Bayesians call the "washing out of priors" <span class="pg">(pp. 213 to 214)</span>.</p>
+    <p>The smoking gun above shows how much the starting point matters for a single piece. These posteriors were computed for this course, with Befani's estimates of 0.50 and 0.05.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Prior</th><th scope="col">0.10</th><th scope="col">0.25</th><th scope="col">1/3</th><th scope="col">0.50</th></tr></thead>
+        <tbody>
+          <tr class="key"><td>Posterior after the matching text is found</td><td>0.526</td><td>0.769</td><td>0.833</td><td>0.909</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Computed for this course from Befani's estimates for matching text (Befani 2020b, Box 1, p. 501).</p>
+    <p>Estimating likelihoods means "inhabiting the world" of each hypothesis: assuming it is true and asking how likely the evidence would be. Bennett notes that comparing two hypotheses, and judging roughly how many times more probable the evidence is under one, can be easier than putting an absolute figure on each <span class="pg">(Bennett 2022, p. 214)</span>. The explanations also need to be mutually exclusive and exhaustive. His example is a murder with four possibilities: suspect A alone, suspect B alone, A and B together, or neither <span class="pg">(p. 214)</span>.</p>
+    <p>Fairfield and Charman (2017) make a related point about what an explanation is compared with. The course read their accepted manuscript, whose pages differ from the journal's, so it is cited by section. They set a hypothesis against clearly delineated rivals, rather than against its unspecified negation <span class="pg">(manuscript, introduction)</span>. This is where the rivals from lesson 4 come back in.</p>
+
+    <h2 id="many" data-short="Many pieces of evidence"><span class="n">04</span>Several pieces, and some surprises</h2>
+    <p>Bennett names two insights from Bayesianism that run against intuition. Evidence that fits an explanation can make it less likely, when a rival explanation fits that evidence better still. And many pieces of weak evidence that point mostly the same way can jointly be strong <span class="pg">(Bennett 2022, p. 215)</span>.</p>
+    <p>Befani puts numbers on the second. Similar pieces of evidence, each with a sensitivity of 0.6 and a Type I error of 0.4, each on its own raise a prior of 0.5 only to 0.6; six together reach 0.92, and ten pass 0.98 <span class="pg">(Befani 2020b, p. 511)</span>. Her three influence observations, each relatively weak, reach 0.988 as a package <span class="pg">(p. 511)</span>. Both results assume the pieces are independent of each other under each explanation. Befani notes that the simple multiplication works only then, and that evidence independent under the theory need not be independent under its alternatives <span class="pg">(p. 510)</span>.</p>
+    <p>Mixed evidence is the other case she singles out. Where some pieces strengthen a theory and others weaken it, the verdict "mixed evidence" can hide a clearer answer, which updating brings out <span class="pg">(Befani 2020b, p. 510)</span>.</p>
+
+    <div class="sorter" data-sorter data-word="sorted">
+      <span class="label">Raise, lower, or no change?</span>
+      <p style="margin:0 0 1rem">A programme claims that its training led a district council to adopt a new budget rule. For each piece of evidence, the two numbers are the chance of the evidence if the programme's explanation holds and if it does not. What does the result do to confidence in the programme's explanation? The case and numbers are invented for practice.</p>
+      <div class="sort-item" data-answer="up" data-why="The evidence is three times as likely if the explanation holds (0.9 ÷ 0.3), so finding it raises confidence. The likelihood ratio is what matters (Bennett 2022, p. 213).">
+        <p class="ev">Council minutes cite the training. Chance if the explanation holds: 0.9. If it does not: 0.3. The minutes are found.</p>
+        <div class="sort-opts"><button type="button" data-k="up">Raises it</button><button type="button" data-k="down">Lowers it</button><button type="button" data-k="same">No change</button></div>
+        <p class="sort-fb" aria-live="polite"></p>
+      </div>
+      <div class="sort-item" data-answer="same" data-why="The evidence is equally likely either way, so the likelihood ratio is 1 and confidence does not move (Bennett 2022, p. 213).">
+        <p class="ev">A councillor praises the programme in a radio interview. Chance if the explanation holds: 0.4. If it does not: 0.4. The interview is found.</p>
+        <div class="sort-opts"><button type="button" data-k="up">Raises it</button><button type="button" data-k="down">Lowers it</button><button type="button" data-k="same">No change</button></div>
+        <p class="sort-fb" aria-live="polite"></p>
+      </div>
+      <div class="sort-item" data-answer="down" data-why="The evidence fits the programme's explanation, but fits the rival better (0.6 against 0.9), so finding it lowers confidence. This is one of Bennett's counterintuitive insights (Bennett 2022, p. 215).">
+        <p class="ev">The new rule matches a template the finance ministry sent to all councils. Chance if the explanation holds: 0.6. If it does not: 0.9. The match is found.</p>
+        <div class="sort-opts"><button type="button" data-k="up">Raises it</button><button type="button" data-k="down">Lowers it</button><button type="button" data-k="same">No change</button></div>
+        <p class="sort-fb" aria-live="polite"></p>
+      </div>
+      <div class="sort-item" data-answer="up" data-why="The evidence is rarely found either way, but ten times as likely if the explanation holds (0.2 ÷ 0.02), so finding it raises confidence a lot (Bennett 2022, p. 213).">
+        <p class="ev">A draft of the rule in the trainer's handwriting. Chance if the explanation holds: 0.2. If it does not: 0.02. The draft is found.</p>
+        <div class="sort-opts"><button type="button" data-k="up">Raises it</button><button type="button" data-k="down">Lowers it</button><button type="button" data-k="same">No change</button></div>
+        <p class="sort-fb" aria-live="polite"></p>
+      </div>
+      <div class="sort-item" data-answer="down" data-why="Not finding it is ten times as likely if the explanation does not hold (0.5 ÷ 0.05), so its absence lowers confidence sharply, as with a failed hoop test (Bennett 2022, pp. 212 to 213).">
+        <p class="ev">Council officers attended the training. Chance if the explanation holds: 0.95. If it does not: 0.5. The attendance lists show no council officer.</p>
+        <div class="sort-opts"><button type="button" data-k="up">Raises it</button><button type="button" data-k="down">Lowers it</button><button type="button" data-k="same">No change</button></div>
+        <p class="sort-fb" aria-live="polite"></p>
+      </div>
+      <p class="sort-score" aria-live="polite"></p>
+    </div>
+
+    <h2 id="how-far" data-short="How far to formalise"><span class="n">05</span>How far to put numbers on it</h2>
+    <p>Formal Bayesian process tracing is recent and has few empirical applications <span class="pg">(Bennett 2022, p. 211)</span>. The calculations become tedious to write and to read even for a few pieces of evidence and explanations, and even its advocates argue against applying it to all the evidence <span class="pg">(p. 214)</span>. Bennett's advice is to analyse formally one or a few of the pieces that best discriminate among the explanations <span class="pg">(pp. 215 and 216)</span>. He gives four reasons to learn the logic even so <span class="pg">(pp. 215 to 216)</span>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Reason</th><th scope="col">What it gives</th></tr></thead>
+        <tbody>
+          <tr><td>A warrant for good practice</td><td>A clear reason for the best practices of traditional process tracing, such as casting the net widely for rivals</td></tr>
+          <tr><td>Counterintuitive insights</td><td>Consistent evidence can lower confidence; many weak pieces can jointly be strong</td></tr>
+          <tr><td>Transparency</td><td>Readers and critics can see exactly where they disagree: on priors, on likelihoods, or on the evidence itself</td></tr>
+          <tr class="key"><td>Better informal reasoning</td><td>It shows the logic process tracers have used informally all along, and can help them use it better</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Paraphrased from Bennett (2022, pp. 215 to 216).</p>
+    <p>Fairfield and Charman (2017) set out the costs. The hardest part is assigning numbers to all the priors and likelihoods; a range may serve some purposes but, in their view, relocates the arbitrariness rather than removing it; substantial training may be needed before explicit analysis improves on intuition; and the analysis gets unmanageable once the causal model is more than fairly simple <span class="pg">(manuscript, section 5.1)</span>. They expect little gain when all the evidence strongly favours one hypothesis, or when it is all weak, and moderate gains when the evidence is complex and points different ways, though there the result may turn on arbitrary numbers. They see more value in pinpointing where scholars disagree, and in training intuition <span class="pg">(section 5.2)</span>.</p>
+    <p>Befani takes a more optimistic line on ranges <span class="pg">(Befani 2020b, p. 503)</span>. Two ranges for sensitivity and Type I error give a range for the posterior: from a prior of 0.5, her example runs from 0.944 to 0.990 <span class="pg">(Befani 2020b, Table 2, p. 504)</span>. She also warns that confirmation bias pulls the estimates down. For a favoured theory, high values should be trusted more than low ones, and low values should raise suspicion <span class="pg">(pp. 501 to 502 and 511)</span>.</p>
+    <div class="caution">
+      <span class="label">Course guidance</span>
+      <p style="margin:0">The numbers are estimates. Write down the reason for each one, so a reader can disagree with a specific value rather than with the conclusion as a whole. The <a href="https://github.com/wenareeba/process-tracing/blob/main/templates/updating-worksheet.md">updating worksheet</a> sets this out step by step.</p>
+    </div>
+
+    <h2 id="recall-h" data-short="Practice: retrieve it"><span class="n">Practice</span>Retrieve it</h2>
+    <p class="recall-intro">Three questions on this page. Answer from memory before you scroll back.</p>
+    <div class="quiz" data-quiz="recall" data-title="Recall"></div>
+    <script type="application/json" id="recall">[
+ {
+  "stem": "In Bayesian process tracing, what does a probability express?",
+  "options": [
+   "the share of cases where the outcome occurs",
+   "the chance that the data hold an error",
+   "the degree of confidence placed in an explanation",
+   "how representative a sample is of its population"
+  ],
+  "answer": 2,
+  "feedback": [
+   "A share of cases is a frequency across a population; Bayesian process tracing is about confidence in explanations of one case (Bennett 2022, p. 212).",
+   "Measurement error matters, but it is not what a Bayesian probability expresses (Bennett 2022, p. 212).",
+   "In Bayesian analysis, probability is the degree of belief or confidence we place in alternative explanations (Bennett 2022, p. 212).",
+   "That is the frequentist idea of probability, which Bennett contrasts with the Bayesian one (Bennett 2022, p. 212)."
+  ]
+ },
+ {
+  "stem": "What does Befani mean by Type I error?",
+  "options": [
+   "the probability that the theory is true after the evidence",
+   "the probability of the evidence if the theory is false",
+   "the probability of the evidence if the theory is true",
+   "the probability that the theory is true before any evidence"
+  ],
+  "answer": 1,
+  "feedback": [
+   "That is the posterior (Bennett 2022, p. 212).",
+   "Type I error is the probability of observing the evidence if the theory is not true (Befani 2020b, p. 502).",
+   "That is sensitivity (Befani 2020b, p. 502).",
+   "That is the prior (Bennett 2022, p. 212)."
+  ]
+ },
+ {
+  "stem": "You have three rival explanations and no strong basis for a prior. What does Bennett suggest as one option?",
+  "options": [
+   "give each an equal prior, like one third",
+   "set the programme's own explanation at one half",
+   "skip the prior and report only the likelihoods",
+   "use the prior from the programme's original proposal"
+  ],
+  "answer": 0,
+  "feedback": [
+   "One option is uninformed priors: an equal prior for each explanation, such as one third for three. Another is to test how sensitive the conclusions are to the prior (Bennett 2022, p. 213).",
+   "Without a strong basis for priors, Bennett suggests equal priors, not a head start for one explanation (Bennett 2022, p. 213).",
+   "Bayes' theorem needs a prior; Bennett discusses how to set one, not how to skip it (Bennett 2022, pp. 212 to 213).",
+   "Bennett says the prior should reflect background knowledge, and suggests equal priors where that is weak (Bennett 2022, p. 213)."
+  ]
+ }
+]</script>
+
+    <h2 id="apply" data-short="Practice: apply it"><span class="n">Practice</span>Apply it</h2>
+    <p>Five cases. Each asks for a judgement, not a definition. Every answer explains itself.</p>
+    <div class="quiz" data-quiz="q5" data-title="Apply"></div>
+    <script type="application/json" id="q5">[
+ {
+  "stem": "Your prior that the programme explanation holds is 0.5. A piece of evidence has a sensitivity of 0.9 and a Type I error of 0.1. What is the posterior?",
+  "options": [
+   "0.45, the prior times the sensitivity alone",
+   "0.80, sensitivity minus the Type I error",
+   "0.99, since the evidence is very strong",
+   "0.90, since the likelihood ratio is nine"
+  ],
+  "answer": 3,
+  "feedback": [
+   "The prior times the sensitivity is only the top of the formula; it must be divided by the total chance of the evidence (Bennett 2022, p. 212).",
+   "Subtracting the two probabilities is not Bayes' theorem; their ratio is what matters (Bennett 2022, pp. 212 to 213).",
+   "A likelihood ratio of nine from an even prior gives 0.90, not 0.99 (Befani 2020b, p. 502).",
+   "(0.5 × 0.9) ÷ (0.5 × 0.9 + 0.5 × 0.1) = 0.90, matching a row of Befani's Table 1 (Befani 2020b, p. 502)."
+  ]
+ },
+ {
+  "stem": "A piece of evidence fits the programme's theory well, but it fits a rival explanation even better. What happens to confidence in the programme's theory?",
+  "options": [
+   "it stays the same, since both of them fit",
+   "it doubles, since the evidence was found at all",
+   "it can fall, since the rival explains it better",
+   "it must rise, since the evidence fits the theory"
+  ],
+  "answer": 2,
+  "feedback": [
+   "Confidence stays the same only if the evidence is equally likely under both (Bennett 2022, p. 213).",
+   "Confidence moves according to the likelihood ratio, not simply because evidence turned up (Bennett 2022, p. 213).",
+   "Bennett gives this as one of Bayesianism's counterintuitive insights: evidence that fits an explanation can make it less likely when a rival fits that evidence better still (Bennett 2022, p. 215).",
+   "Fitting the theory is not enough; what matters is how it fits compared with the rivals (Bennett 2022, pp. 213 and 215)."
+  ]
+ },
+ {
+  "stem": "An evaluation team gives its favoured theory a sensitivity of 0.3 and a Type I error of 0.05 for a key piece of evidence. What would Befani advise a reviewer to think?",
+  "options": [
+   "treat the low values with a little suspicion",
+   "accept them, since evaluators know their programme best",
+   "raise both values to 0.5 to be neutral",
+   "ignore them, since numbers add nothing to judgement"
+  ],
+  "answer": 0,
+  "feedback": [
+   "Befani notes that confirmation bias tends to push these values down for favoured theories, so low values should raise suspicion (Befani 2020b, pp. 501 to 502 and 511).",
+   "Befani warns that, for favoured theories, confirmation bias tends to push these values down, so the team's own estimates need checking (Befani 2020b, pp. 501 to 502).",
+   "Setting both to 0.5 makes the evidence uninformative; the point is to check the reasoning behind the values (Befani 2020b, p. 502).",
+   "Befani shows how even ranges of values can give a usable posterior range (Befani 2020b, pp. 503 to 504)."
+  ]
+ },
+ {
+  "stem": "Every piece of evidence in a case points strongly to one hypothesis over its rivals. Is a full explicit Bayesian analysis likely to add much?",
+  "options": [
+   "no, since Bayesian analysis only suits weak evidence",
+   "probably not, as decisive evidence speaks for itself",
+   "yes, since every case needs full numerical treatment",
+   "yes, since strong evidence is hardest to judge"
+  ],
+  "answer": 1,
+  "feedback": [
+   "They also expect little gain from weak evidence; the gains come with complex, mixed evidence (accepted manuscript, section 5.2).",
+   "Fairfield and Charman say that when all observations strongly favour one hypothesis, formal analysis probably adds little to intuitive judgement (accepted manuscript, section 5.2).",
+   "Even its advocates argue against formalising all the evidence (Bennett 2022, p. 214).",
+   "Fairfield and Charman expect moderate gains where evidence is complex and points different ways (accepted manuscript, section 5.2)."
+  ]
+ },
+ {
+  "stem": "An evaluator has thirty pieces of evidence and four rival explanations. How much should she formalise in numbers?",
+  "options": [
+   "none, since formal Bayes is never used in evaluation",
+   "only the pieces that support the programme's own theory",
+   "a few of the most discriminating pieces of evidence",
+   "every piece against every rival, to be fully transparent"
+  ],
+  "answer": 2,
+  "feedback": [
+   "Bennett sees value in formalising a few key pieces (p. 215), and points to Befani and Stedman-Bryce for its use in programme evaluation (Bennett 2022, p. 212).",
+   "Seeing only strengthening pieces in a package should make quality assurers ask what is missing (Befani 2020b, p. 511).",
+   "Bennett suggests formal analysis of one or a few of the pieces that best discriminate between explanations (p. 215); full formalisation becomes tedious and its advocates argue against it (Bennett 2022, p. 214).",
+   "The calculations become tedious and lengthy even for a few pieces and explanations (Bennett 2022, p. 214)."
+  ]
+ }
+]</script>
+
+    <h2 id="write" data-short="Practice: write it"><span class="n">Practice</span>Work out one update</h2>
+    <div class="task">
+      <div class="case">
+        <span class="label">Case, invented for practice</span>
+        Back to lesson 4: a programme trained village health teams in northern Uganda to refer pregnant women to health facilities, and facility deliveries rose. You have three rival explanations: the referrals, transport vouchers, and a newly staffed maternity ward. The evaluation team checks whether facility registers record a referral slip from a village health team member for most women who delivered there.
+      </div>
+      <label for="update-text" class="label" style="margin-top:1.25rem">Set a prior for the referral explanation, estimate the two likelihoods with a reason for each, and work out the posterior if the slips are found and if they are not</label>
+      <textarea id="update-text" data-save="l5-update" placeholder="Prior and why: ... Sensitivity and why: ... Type I error and why: ... Posterior if found: ... Posterior if not found: ... What would change my estimates: ..."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" data-reveal="model-update" data-show="Compare with a model answer" data-hide="Hide the model answer">Compare with a model answer</button>
+        <span class="saved" id="update-text-saved"></span>
+      </div>
+      <div class="model" id="model-update" hidden>
+        <div class="definition">
+          <p>Prior: 0.33, an equal share for each of three rivals, since there is no strong basis for favouring one. Sensitivity: 0.6. If the referrals drove the rise, most women should arrive with slips, but slips get lost and registers are incomplete. Type I error: 0.1. If vouchers or the ward drove the rise, slips would rarely appear for most women, though some teams might write them after the event. Likelihood ratio: 6. Posterior if found: (0.33 × 0.6) ÷ (0.33 × 0.6 + 0.67 × 0.1) = 0.75. Posterior if not found: (0.33 × 0.4) ÷ (0.33 × 0.4 + 0.67 × 0.9) = 0.18. These figures use the exact prior of one third. Equal priors treat the three explanations as mutually exclusive and exhaustive (Bennett 2022, p. 214); if they could act together, the set of explanations would need redefining first. What would change the estimates: learning that facilities filled in slips themselves at admission would raise the Type I error and weaken the evidence. With a different prior, rerun the numbers to see how much the conclusion depends on it.</p>
+        </div>
+        <span class="label">Check yours</span>
+        <ul class="checks" data-tally="tally">
+          <li><label><input type="checkbox" id="c1"> A prior with a stated reason, consistent with the number of rivals</label></li>
+          <li><label><input type="checkbox" id="c2"> A sensitivity and a Type I error, each with a reason</label></li>
+          <li><label><input type="checkbox" id="c3"> The Type I error judged by inhabiting the world of the rivals</label></li>
+          <li><label><input type="checkbox" id="c4"> Posteriors worked out both if found and if not found</label></li>
+          <li><label><input type="checkbox" id="c5"> Names what would change the estimates, or tests another prior</label></li>
+        </ul>
+        <p class="tally" id="tally"></p>
+      </div>
+    </div>
+
+    <h2 id="next" data-short="Read next"><span class="n">Read next</span>Read the sources</h2>
+    <div class="source">
+      <span class="label">Primary sources</span>
+      <p class="ref">Bennett, A. (2022). <a href="https://doi.org/10.1017/9781108688253.010" target="_blank" rel="noopener">Process tracing for program evaluation</a>. In J. Widner, M. Woolcock and D. Ortega Nieto (Eds.), <em>The case for case studies</em> (pp. 195 to 218). Cambridge University Press. Free.</p>
+      <p style="margin:0 0 .8rem">Read section 9.6, pp. 211 to 216: the Bayesian logic, its challenges and its four benefits.</p>
+      <p class="ref">Befani, B. (2020b). <a href="https://doi.org/10.1177/1356389020958213" target="_blank" rel="noopener">Diagnostic evaluation and Bayesian updating: Practical solutions to common problems</a>. <em>Evaluation</em>, 26(4), 499 to 515. A free copy is on UEA ePrints.</p>
+      <p style="margin:0 0 .8rem">Read pp. 499 to 504 on bias and estimating the values, and pp. 510 to 511 on evidence packages.</p>
+      <p class="ref">Fairfield, T., and Charman, A. E. (2017). <a href="https://doi.org/10.1017/pan.2017.14" target="_blank" rel="noopener">Explicit Bayesian analysis for process tracing: Guidelines, opportunities, and caveats</a>. <em>Political Analysis</em>, 25(3), 363 to 380.</p>
+      <p style="margin:0">The course read the free accepted manuscript on LSE Research Online; its pages differ from the journal's, so it is cited by section. Read section 5 on caveats and applications, and Table 3 for their guidelines. Keep the <a href="../reference/0005-bayes-card.html">Bayes card</a> open as you read.</p>
+    </div>
+
+    <ol class="map" aria-label="Course map">
+      <li><span class="no">Lesson 1</span><a href="0001-what-process-tracing-is-for.html">What Process Tracing is for</a></li>
+      <li><span class="no">Lesson 2</span><a href="0002-mechanisms-and-variants.html">Mechanisms and the variants of Process Tracing</a></li>
+      <li><span class="no">Lesson 3</span><a href="0003-evidence-and-the-four-tests.html">Evidence and the four tests</a></li>
+      <li><span class="no">Lesson 4</span><a href="0004-rival-explanations.html">Rival explanations</a></li>
+      <li class="here"><span class="no">Lesson 5, you are here</span><a href="0005-bayesian-updating.html" aria-current="page">Bayesian updating</a></li>
+      <li><span class="no">Lesson 6</span>Designing a Process Tracing evaluation</li>
+      <li><span class="no">Lesson 7</span>Critiques and limits</li>
+      <li><span class="no">Lesson 8</span>Process Tracing among related approaches</li>
+    </ol>
+
+    <p class="endnote">Before lesson 6, take the strongest piece of evidence in your own work and estimate its two likelihoods, with a reason for each. Lessons 6 to 8 are being added one at a time.</p>
+  </main>
+</div>
+<footer class="site-foot"><div class="sf-in">
+  <ul class="sf-links"><li><a href="https://github.com/wenareeba/process-tracing">Course home</a></li><li><a href="0004-rival-explanations.html">Lesson 4</a></li><li><a href="../reference/0005-bayes-card.html">Reference card</a></li><li><a href="https://github.com/wenareeba/process-tracing/blob/main/bibliography/annotated-bibliography.md">Bibliography</a></li><li><a href="https://github.com/wenareeba/process-tracing/blob/main/templates/README.md">Templates</a></li></ul>
+  <p class="bigtype" aria-hidden="true">Process <span>Tracing</span></p>
+  <p class="legal"><span>Lesson 5 of 8: Bayesian updating</span><span>CC BY 4.0 text, MIT code.</span></p>
+</div></footer>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
