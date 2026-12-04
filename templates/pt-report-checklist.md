@@ -1,16 +1,14 @@
 # Process Tracing report checklist
 
-A short check before a Process Tracing report is signed off. Each line points to a critical check in the [red team protocol](../red-team/pt-red-team-protocol.md). If any answer is no, run the full protocol before sign-off.
+A short check before a report goes out. Each item points to the fuller check in the [red team protocol](../red-team/pt-red-team-protocol.md), where the sources and pages are given.
 
-- [ ] The case names the effect, the hypothesised cause and the processes linking them (check 0.1).
-- [ ] The claim is framed as contribution, not attribution (check 0.4).
-- [ ] Every step from cause to outcome is set out as a part of the mechanism (check 1.1).
-- [ ] Each part has observable manifestations set out (check 2.1).
-- [ ] The report seeks evidence that each part led to the next, not only that each part happened (check 2.3).
-- [ ] The report says what each main piece of evidence is worth, in terms of certainty and uniqueness or likelihoods (check 4.1).
-- [ ] The evidence was weighed both as if the mechanism held and as if another explanation did (check 4.2).
-- [ ] A level of confidence is stated for each part (check 5.1).
-- [ ] The weakest parts are named, and the overall conclusion is no stronger than they are (check 5.2).
-- [ ] The report does not use Process Tracing alone to say how large the intervention's contribution was relative to other causes (check 5.6).
-
-Signed off by: ______________________ Date: ____________
+- [ ] The report states the cause, the outcome and every step between them (protocol 1.1)
+- [ ] Each part of the mechanism names who acts and what they do (protocol 1.2)
+- [ ] Each part directly causes the next, and every part is necessary (protocol 1.3)
+- [ ] Each part has evidence that could show whether it happened (protocol 2.1)
+- [ ] Rival explanations are named for the outcome and for the parts of the mechanism (protocol 2.4)
+- [ ] The reliability and likely biases of each source are discussed (protocol 3.1)
+- [ ] The weight given to each piece of evidence is stated, with reasons (protocol 4.1 and 4.2)
+- [ ] A level of confidence is stated for each part of the mechanism (protocol 5.1)
+- [ ] The mechanism as a whole is claimed no more strongly than its weakest part (protocol 5.2)
+- [ ] The main claim does not reach beyond what was tested (protocol C.1)

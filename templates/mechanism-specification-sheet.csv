@@ -1,6 +1,4 @@
-Part,Entity (who or what acts),Activity (what they do),This part as a hypothesis,How it leads to the next part,"Observable and measurable? (Yes/No/Not yet)","Level of abstraction (Case-specific/More general)",Where the idea came from,Notes
-1,,,,,,,,
-2,,,,,,,,
-3,,,,,,,,
-4,,,,,,,,
-5,,,,,,,,
+Part,Entity (who acts),Activity (what they do),Hypothesis this part states,Observable manifestations,Where to look,Basis for this part (document or source with page)
+1,,,,,,
+2,,,,,,
+3,,,,,,

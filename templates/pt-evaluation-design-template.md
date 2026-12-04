@@ -1,116 +1,39 @@
 # Process Tracing evaluation design template
 
-Use this before fieldwork to set out what the evaluation will trace and how. Fill each section in your own words. The page numbers point to the two open guides this template follows: Punton and Welle (2015a), the CDI Practice Paper, and Punton and Welle (2015b), its annex on applying Process Tracing in five steps.
+Fill this in before fieldwork. Each heading carries a short prompt and the source it draws on. Keep it to two or three pages.
 
-Keep this document with the evaluation file. Update it if the mechanism changes, and record what changed and why (2015a, p. 7, notes that a mechanism drawn up early in a complex programme is likely to change).
+Sources cited: Punton and Welle (2015b), *Applying process tracing in five steps*; Bennett (2022), "Process tracing for program evaluation". Full references are in the [bibliography](../bibliography/annotated-bibliography.md).
 
----
+## 1. Evaluation question
 
-## 1. The case
+What do the commissioners want to know? Write the question as it will be answered: did the intervention help bring about this outcome in this case, and through what steps?
 
-A case in Process Tracing has three elements: the effect under study, the hypothesised cause, and the processes that link them (2015b, p. 1).
+## 2. Outcome
 
-| Element | Your case |
-|---|---|
-| The effect (outcome or impact) | |
-| The hypothesised cause (the intervention, or the part of it being studied) | |
-| The processes that link them (activities, intermediate outcomes) | |
-| Boundaries of the case (place, period, actors included) | |
+State the outcome of interest (B in Punton and Welle's terms) precisely enough that someone else could tell whether it happened (Punton and Welle 2015b, p. 4).
 
-## 2. The question and the variant
+## 3. Case and its boundaries
 
-**Evaluation question:**
+Name the case: the place, the period and the actors it covers, and why it was chosen. Say whether it is a case where the main alternative explanations are more or less likely to hold, which bears on how far the findings can be generalised (Bennett 2022, p. 205).
 
-**Variant of Process Tracing** (2015b, p. 2). Tick one and say why it fits.
+## 4. Variant
 
-- [ ] Theory-testing: you know the cause and the outcome, and you have a theory of why one led to the other.
-- [ ] Theory-building: you know the outcome, and either you know the cause but not why it worked, or you do not yet know the cause.
-- [ ] Explaining-outcome: you know the outcome but not the cause, and you want a full explanation of it in this case, without expecting it to generalise.
+Theory-testing starts from a hypothesised mechanism. Theory-building starts from the evidence and works back to a mechanism, so it begins at the evidence-collection step (Punton and Welle 2015b, pp. 4 and 6). Say which this evaluation is, and why.
 
-The annex sets out its five steps for theory-testing and theory-building only (2015b, p. 2). If you choose explaining-outcome, look to the book-length guides in the bibliography for the steps.
+## 5. Hypothesised mechanism
 
-Why this variant:
+Set out every step between the cause (A) and the outcome (B). For each part, name who acts and what they do, so that each part can be stated as a hypothesis and tested. Each part should directly cause the next, with no leaps in logic, and every part should be necessary (Punton and Welle 2015b, p. 4). Record the parts in [`mechanism-specification-sheet.csv`](mechanism-specification-sheet.csv).
 
-**Contribution, not attribution.** Process Tracing can support a judgement about contribution, since other causes may also have played a part (2015a, pp. 2 to 3). Write the claim you hope to be able to make in those terms:
+Note where the mechanism comes from: the programme's theory of change, a review of existing literature and evidence, or both (Punton and Welle 2015b, p. 4).
 
-## 3. The outcome
+## 6. Rival explanations to consider
 
-Describe the outcome as something that can be observed. If it is still unfolding, say how and when you will fix what counts as the outcome (2015a, pp. 5 and 6 to 7 describe the difficulty when the outcome is not yet known).
+In your own words, list the other explanations that could account for the outcome or for any part of the mechanism. Cast the net widely (Bennett 2022, p. 202), and check the standard list of confounding explanations for programme outcomes that Bennett gives (Bennett 2022, p. 203).
 
-- What the outcome looks like in practice:
-- How you will know it has happened:
-- If it is still unfolding, when it will be fixed for this evaluation:
+## 7. Evidence sources
 
-## 4. The hypothesised mechanism
+For each part of the mechanism, what evidence would show whether it happened, and where will you look? Record this in [`evidence-plan.csv`](evidence-plan.csv). Note the likely biases of each source (Punton and Welle 2015b, p. 6; Bennett 2022, pp. 204 to 205).
 
-If you chose theory-building, gather evidence first and fill this section once the mechanism has been inferred from it (2015b, p. 6).
+## 8. Timeline
 
-Set out every step between cause and outcome as a chain of parts (2015b, p. 4). Each part names who or what acts (an entity) and what they do (an activity) (2015b, pp. 3 to 4). Complete the detail in `mechanism-specification-sheet.csv`. Summarise here:
-
-| Part | Entity | Activity |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-
-Check the chain against the annex (2015b, p. 4):
-
-- [ ] The chain uses the smallest number of parts that still works, and each part directly causes the next, with no leap in logic.
-- [ ] Every part is needed; none could be removed and the mechanism still work.
-- [ ] Each part can be observed and measured.
-- [ ] The level of abstraction is stated, and fits how far the findings are meant to apply beyond this case.
-
-Where the mechanism comes from (theory of change, literature, staff accounts, earlier evidence). The annex recommends a review of existing literature and evidence (2015b, p. 4):
-
-## 5. Other explanations to consider
-
-For each part of the mechanism, write down in plain words the other plausible explanations that could account for it, and what you would expect to see if they held (2015b, pp. 5 to 6). Write as much or as little as the case needs.
-
-## 6. Evidence
-
-Plan the evidence in `evidence-plan.csv`. A part can take several rows, one for each observable manifestation. Summarise here:
-
-- Main sources (documents, interviews, observation, data):
-- People and material you need access to, and any you may not reach (2015a, p. 6):
-- How you will judge the reliability, limits and possible biases of each source (2015b, p. 6):
-- Which tests you can set out before data collection, and which you expect to build afterwards (2015b, p. 7):
-
-## 7. Weighing the evidence
-
-The annex rates evidence on two dimensions (2015b, p. 6, Figure 5; 2015a, pp. 3 to 4). Use them to fill the certainty, uniqueness and test columns in `evidence-plan.csv`:
-
-- **Certainty:** the evidence is necessary for the hypothesis. If it is missing, the hypothesis is in trouble.
-- **Uniqueness:** the evidence is sufficient for the hypothesis. If it is found, it strongly confirms the hypothesis.
-
-| | Low uniqueness | High uniqueness |
-|---|---|---|
-| **High certainty** | Hoop test | Doubly decisive test |
-| **Low certainty** | Straw-in-the-wind test | Smoking gun test |
-
-- How you will judge what each piece of evidence is worth, for the mechanism and against it (2015a, p. 3; 2015b, pp. 6 to 7):
-- Whether you will use numbers (see `updating-worksheet.md`) or reasoned judgement. Assessments need not be quantitative (2015a, p. 2).
-- How you will record your reasoning so a reader can follow it (2015b, p. 7):
-
-## 8. Timeline and resources
-
-Developing the mechanism and gathering the right evidence take time (2015a, p. 6).
-
-| Activity | Who | When | Days |
-|---|---|---|---|
-| Draft and review the mechanism | | | |
-| Plan the evidence | | | |
-| Collect evidence | | | |
-| Weigh the evidence | | | |
-| Write up and review | | | |
-
-## 9. Before you start fieldwork
-
-Run the critical checks for stages 0 to 2 in the [red team protocol](../red-team/pt-red-team-protocol.md). For theory-building, run the stage 0 checks now and the stage 1 and 2 checks once the mechanism has been inferred.
-
----
-
-**Sources**
-
-Punton, M., and Welle, K. (2015a). *Straws-in-the-wind, hoops and smoking guns: What can process tracing offer to impact evaluation?* Institute of Development Studies, Brighton. CDI Practice Paper 10, April 2015. https://opendocs.ids.ac.uk/opendocs/handle/20.500.12413/5997
-
-Punton, M., and Welle, K. (2015b). *Applying process tracing in five steps*. Institute of Development Studies, Brighton. CDI Practice Paper 10 Annex, April 2015. https://opendocs.ids.ac.uk/opendocs/handle/20.500.12413/5997
+When fieldwork starts and stops, and how you will decide that you have gathered enough evidence (Bennett 2022, p. 206).
