@@ -1,0 +1,44 @@
+name: Suggest a source
+description: Propose a publication for the bibliography
+labels: ["source suggestion"]
+body:
+  - type: textarea
+    id: citation
+    attributes:
+      label: Full citation
+      description: Authors, year, title, journal or publisher, volume, issue, pages, DOI or stable link
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Where you checked it
+      description: Publisher page, repository record or Crossref link
+    validations:
+      required: true
+  - type: input
+    id: copy
+    attributes:
+      label: Free, lawful copy
+      description: Link to a copy posted by the author or publisher, if one exists
+  - type: dropdown
+    id: section
+    attributes:
+      label: Bibliography section
+      description: Applications are listed as references only; the course does not score or grade them.
+      options:
+        - "1. Foundations in political science"
+        - "2. Tests, rival explanations and Bayesian reasoning"
+        - "3. Process Tracing in evaluation"
+        - "4. Applications"
+        - "5. Critiques and debate"
+        - "6. Related approaches"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What it is for
+      description: One or two sentences on why a reader would turn to it
+    validations:
+      required: true

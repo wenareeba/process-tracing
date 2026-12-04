@@ -1,0 +1,25 @@
+name: Report a citation error
+description: A citation detail is wrong, or a statement does not match the page it cites
+labels: ["citation error"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File and statement
+      description: The file, and the citation or statement in question
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What the source actually says or shows, or the versions of the citation in circulation
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Where you checked
+      description: A link, or the edition and page you checked
+    validations:
+      required: true

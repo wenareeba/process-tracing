@@ -3,7 +3,7 @@
 [![Content licence: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 
-A free, page-cited course on Process Tracing for evaluators: eight lessons, design templates, a red team protocol for checking that a Process Tracing evaluation was done properly, and a verified bibliography. Trace how a change happened, and test whether the evidence holds.
+A free, page-cited course on Process Tracing for evaluators: eight lessons, design templates, a red team protocol for checking a Process Tracing design or draft report before sign-off, and a verified bibliography. Trace how a change happened, and test whether the evidence holds.
 
 Every source listed here was checked at the publisher, repository or Crossref. Statements about what an author says carry page numbers (section numbers for the Fairfield and Charman manuscript), and only sources the course could read in a free, lawful copy are cited that way.
 
@@ -97,16 +97,22 @@ The lessons are interactive pages: sorters, a calculator and a chooser to try, q
 
 To use the course offline, choose **Code, then Download ZIP**, unzip the folder, and open `index.html` or any file in `course/lessons/` in your browser. Keep the folder structure as it is, so each page finds its stylesheet, fonts and scripts.
 
-## Reporting an error
+## Contributing
 
-If a statement does not match its page, a citation is wrong, or a link is broken, open an issue on this repository saying which page and what should change.
+Corrections and suggestions are welcome. If a statement does not match its page, a citation is wrong, or a link is broken, open an issue with one of the forms. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to report an error, suggest a source or propose a change, and the response times. Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+## How to cite
+
+Suggested credit: Wenareeba, Morris. (2026). *Process Tracing: Course, Bibliography, Templates and Red Team Protocol*. https://github.com/wenareeba/process-tracing
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Changes are logged in the [changelog](CHANGELOG.md).
 
 ## Rights and permissions
 
 - **No copies of anyone else's work.** The repository holds no PDFs, scans or copies of any book, article or report. Every source is linked at its publisher, its DOI, or a copy the author or publisher has posted.
 - **Short quotations, for teaching and comment.** A quotation appears only where the exact wording matters. It is word for word, in quotation marks, attributed and cited to the page. Everything else is in this course's own words.
 - **Independent work.** The course teaches a published method. It is not affiliated with, or endorsed by, the authors or publishers it cites.
-- **Rights holders.** If you hold rights in any quoted material and want it changed, open an issue on this repository. The passage will be shortened, paraphrased or removed within seven days.
+- **Rights holders.** If you hold rights in any quoted material and want it changed, open an issue or write privately to atungyetiresias@yahoo.com. The passage will be shortened, paraphrased or removed within seven days, and the change logged in the [changelog](CHANGELOG.md).
 
 ## Licence
 

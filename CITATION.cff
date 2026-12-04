@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+type: dataset
+title: "Process Tracing: Course, Bibliography, Templates and Red Team Protocol"
+authors:
+  - family-names: Wenareeba
+    given-names: Morris
+repository-code: "https://github.com/wenareeba/process-tracing"
+url: "https://github.com/wenareeba/process-tracing"
+abstract: >-
+  A free, page-cited course on Process Tracing for evaluators: eight interactive
+  lessons with reference cards, a verified annotated bibliography with BibTeX and
+  an errata page, five templates, and a red team protocol for checking a
+  Process Tracing design or draft report before sign-off.
+keywords:
+  - Process Tracing
+  - theory-based evaluation
+  - impact evaluation
+  - Bayesian updating
+  - monitoring and evaluation
+license: CC-BY-4.0
+date-released: "2026-12-05"
+version: "1.0.0"

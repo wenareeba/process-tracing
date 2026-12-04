@@ -357,7 +357,8 @@ footer { padding-block: 4.5rem 3rem; }
         <details><summary>How were the sources checked?</summary><p>Each source enters the bibliography only after its title, authors, year and pages are confirmed at the publisher, a repository or Crossref. Sources that cannot yet be confirmed wait in a verification queue. Citation details that differ between sources are recorded on the errata page, with the version used here and why.</p></details>
         <details><summary>Can I use it offline?</summary><p>Yes. On GitHub, choose Code, then Download ZIP. Unzip the folder and open this page or any lesson in your browser. Keep the folder structure as it is, so each page finds its stylesheet, fonts and scripts.</p></details>
         <details><summary>Can I reuse it in my own training?</summary><p>Yes. Written material is under CC BY 4.0, so you may share and adapt it, including commercially, if you give credit. Code is under MIT, and the fonts under the SIL Open Font License. Material quoted from other authors stays under its own licence.</p></details>
-        <details><summary>How do I report an error or suggest a source?</summary><p>Open an issue on the repository, saying which page and what should change. Rights holders who want a quoted passage changed will see it shortened, paraphrased or removed within seven days.</p></details>
+        <details><summary>How do I cite it?</summary><p>Wenareeba, Morris. (2026). <em>Process Tracing: Course, Bibliography, Templates and Red Team Protocol</em>. <a href="https://github.com/wenareeba/process-tracing" target="_blank" rel="noopener">https://github.com/wenareeba/process-tracing</a>. GitHub&rsquo;s &ldquo;Cite this repository&rdquo; button gives a formatted entry from the citation file.</p></details>
+        <details><summary>How do I report an error or suggest a source?</summary><p>Open an issue with one of the forms. Every issue gets a first reply within seven days, and confirmed citation errors are corrected within fourteen days of confirmation. If you hold rights in any quoted material and want it changed, open an issue or write privately to atungyetiresias@yahoo.com. The passage will be shortened, paraphrased or removed within seven days, and the change logged in the changelog. Everyone taking part is expected to follow the <a data-href="CODE_OF_CONDUCT.md">code of conduct</a>.</p></details>
       </div>
     </div>
   </section>
@@ -369,8 +370,8 @@ footer { padding-block: 4.5rem 3rem; }
         <p>Found a citation error, or a statement that does not match its page? Those are the most useful reports.</p>
       </div>
       <div class="cta">
-        <a class="btn btn-accent" href="https://github.com/wenareeba/process-tracing/issues" target="_blank" rel="noopener">Open an issue</a>
-        <a class="btn btn-ghost" data-href="README.md">Read the README</a>
+        <a class="btn btn-accent" href="https://github.com/wenareeba/process-tracing/issues/new/choose" target="_blank" rel="noopener">Open an issue</a>
+        <a class="btn btn-ghost" data-href="CONTRIBUTING.md">Contributing guide</a>
       </div>
     </div>
   </section>
@@ -382,7 +383,7 @@ footer { padding-block: 4.5rem 3rem; }
       <div><p>A course and library for Process Tracing in evaluation. Lesson and card links open as web pages; other links open the files on GitHub. Companion courses: <a href="https://wenareeba.github.io/outcome-harvesting/">Outcome Harvesting</a> and <a href="https://wenareeba.github.io/contribution-analysis/">Contribution Analysis</a>.</p></div>
       <div><h4>Course</h4><ul><li><a data-href="course/lessons/0001-what-process-tracing-is-for.html">Lesson 1</a></li><li><a data-href="course/reference/0001-pt-core.html">PT core card</a></li><li><a data-href="templates/README.md">Templates</a></li><li><a data-href="red-team/pt-red-team-protocol.md">Red team protocol</a></li></ul></div>
       <div><h4>Library</h4><ul><li><a data-href="bibliography/annotated-bibliography.md">Bibliography</a></li><li><a data-href="bibliography/errata.md">Errata</a></li><li><a data-href="bibliography/references.bib">BibTeX</a></li><li><a data-href="bibliography/verification-queue.md">Verification queue</a></li></ul></div>
-      <div><h4>Repository</h4><ul><li><a data-href="README.md">README</a></li><li><a data-href="LICENSE">Content licence</a></li><li><a data-href="LICENSE-CODE">Code licence</a></li><li><a data-href="course/assets/fonts/README.md">Fonts</a></li></ul></div>
+      <div><h4>Repository</h4><ul><li><a data-href="README.md">README</a></li><li><a data-href="CONTRIBUTING.md">Contributing</a></li><li><a data-href="CITATION.cff">Citation file</a></li><li><a data-href="CHANGELOG.md">Changelog</a></li><li><a data-href="LICENSE">Content licence</a></li><li><a data-href="LICENSE-CODE">Code licence</a></li></ul></div>
     </div>
     <p class="bigtype" aria-hidden="true">Process <span>Tracing</span></p>
     <div class="legal"><span>Written material CC BY 4.0. Code MIT.</span><span>2026</span></div>
@@ -429,12 +430,15 @@ const N = [
   {id:"steps", label:"Step checks (Steps 1 to 5)", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"One block of checks per step, from the mechanism to the conclusions."},
   {id:"claims", label:"The claims (C checks)", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"Do the claims match the evidence and stay within what Process Tracing can show?"},
   {id:"fiveq", label:"Five verification questions", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"Questions designed to expose errors, omissions and overclaims."},
-  {id:"verdict", label:"Verdict", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"How to grade the report, including when it should not be presented as Process Tracing."},
+  {id:"verdict", label:"Verdict", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"How to reach a verdict on a design or draft report, including when it should not be presented as Process Tracing."},
 
-  {id:"repo", label:"Repo files", g:"repo", p:"root", note:"What you need to reuse the material."},
+  {id:"repo", label:"Repo files", g:"repo", p:"root", note:"What a public repository needs: how to cite, contribute and reuse."},
   {id:"readme", label:"README", g:"repo", p:"repo", href:"README.md", note:"Overview, start-here table, links to every lesson as a web page, rights and licences."},
   {id:"lic", label:"Licences", sub:"CC BY 4.0 · MIT", g:"repo", p:"repo", href:"LICENSE", note:"Written material under CC BY 4.0; the bibliography script and page code under MIT."},
   {id:"fonts", label:"Fonts note", sub:"SIL OFL", g:"repo", p:"repo", href:"course/assets/fonts/README.md", note:"The self-hosted fonts and their licence."},
+  {id:"contrib", label:"Contributing and issue forms", g:"repo", p:"repo", href:"CONTRIBUTING.md", note:"How to report an error, suggest a source or propose a change, and the response times."},
+  {id:"cite", label:"CITATION.cff", g:"repo", p:"repo", href:"CITATION.cff", note:"GitHub's Cite this repository button reads this file."},
+  {id:"log", label:"Changelog", g:"repo", p:"repo", href:"CHANGELOG.md", note:"What changed and when, including corrections."},
 ];
 const PATHS = [
   {id:"learn", name:"Learn Process Tracing from scratch", who:"people new to Process Tracing, or coming back to it", steps:["l1","l2","l3","l4","l5","l6","l7","l8","cards"],
@@ -447,8 +451,8 @@ const PATHS = [
    tip:"Lesson 3 covers the tests as published, lesson 5 the Bayesian reading. The worksheet puts numbers on one or several pieces of evidence; lesson 7 sets out the caveats."},
   {id:"read", name:"Find the right reading", who:"students and researchers", steps:["start","s1","s2","s3","s5","s6","errata","bibtex"],
    tip:"Start with the five free reads, then go section by section. Check the errata before you cite."},
-  {id:"reuse", name:"Reuse the material", who:"trainers and anyone adapting the course", steps:["readme","lic","fonts","queue"],
-   tip:"Reuse under the licences, credit the course, and check the queue for sources not yet confirmed."},
+  {id:"reuse", name:"Cite, reuse or contribute", who:"trainers, researchers and anyone adapting the course", steps:["readme","cite","lic","fonts","contrib","queue"],
+   tip:"Cite from CITATION.cff, reuse under the licences, and suggest sources or corrections through the issue forms."},
 ];
 const byId = Object.fromEntries(N.map(n => [n.id, n]));
 const W = 850, rowH = 32, X = [12, 236, 486], BW = [196, 204, 316];
