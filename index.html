@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process Tracing Repo Map</title>
+<meta name="description" content="Map of the Process Tracing course and library: who it is for, its four parts, six routes through it, and how to report an error or reuse it.">
+<style>
+/* Repository map. Archive palette and self-hosted fonts, shared with the lesson pages. */
+@font-face { font-family: "Newsreader"; src: url("course/assets/fonts/newsreader/Newsreader-var.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("course/assets/fonts/newsreader/Newsreader-var-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("course/assets/fonts/ibm-plex-sans/IBMPlexSans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("course/assets/fonts/ibm-plex-sans/IBMPlexSans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("course/assets/fonts/ibm-plex-sans/IBMPlexSans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("course/assets/fonts/ibm-plex-mono/IBMPlexMono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("course/assets/fonts/ibm-plex-mono/IBMPlexMono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+:root {
+  --paper: #fbfaf7; --surface: #ffffff; --ink: #1f1b17; --ink-2: #4a433c; --muted: #6b6259;
+  --rule: #dcd6cc; --rule-strong: #8a8075;
+  --accent: #a8431c; --accent-ink: #ffffff; --accent-wash: #f7e8e0;
+  --bar: rgba(251, 250, 247, .82);
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --wrap: 72rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #14110e; --surface: #1d1915; --ink: #f3eee7; --ink-2: #cfc6bb; --muted: #a39888;
+  --rule: #3a332c; --rule-strong: #7d7266; --accent: #e8875c; --accent-ink: #1a0b04; --accent-wash: #3a2116;
+  --bar: rgba(20, 17, 14, .82); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #14110e; --surface: #1d1915; --ink: #f3eee7; --ink-2: #cfc6bb; --muted: #a39888;
+  --rule: #3a332c; --rule-strong: #7d7266; --accent: #e8875c; --accent-ink: #1a0b04; --accent-wash: #3a2116;
+  --bar: rgba(20, 17, 14, .82); color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 760px) { .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); } body { font-size: 1.0625rem; } }
+h1, h2, h3 { text-wrap: balance; }
+.eyebrow { font-family: var(--sans); font-size: .85rem; font-weight: 500; color: var(--muted); margin: 0 0 .9rem; }
+.path { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+
+/* frosted bar (Apple) */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 1.5rem; height: 3.4rem; }
+.mark { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.bar nav { display: flex; gap: 1.4rem; font-family: var(--sans); font-size: .85rem; }
+.bar nav a { color: var(--ink-2); text-decoration: none; }
+.bar nav a:hover { color: var(--accent); }
+.pill { font-family: var(--sans); font-size: .82rem; font-weight: 500; padding: .38rem .9rem; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; white-space: nowrap; }
+@media (max-width: 760px) { .bar nav { display: none; } }
+
+/* hero: split headline and a drawn figure (Stoa) */
+.hero .wrap:first-child { padding-block: 5.5rem 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 4rem; align-items: end; }
+.hero h1 { font-weight: 600; font-size: clamp(2.7rem, 6.2vw, 5rem); line-height: 1.0; letter-spacing: -.028em; margin: 0 0 1.75rem; }
+.hero h1 span { display: block; }
+.hero h1 span + span { color: var(--muted); font-weight: 400; font-style: italic; }
+.hero .lede { font-size: 1.28rem; line-height: 1.5; color: var(--ink-2); max-width: 32rem; margin: 0 0 2.25rem; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+.btn { font-family: var(--sans); font-size: .95rem; font-weight: 500; padding: .78rem 1.35rem; border-radius: 999px; text-decoration: none; border: 1px solid transparent; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--accent); }
+.textlink { font-family: var(--sans); font-size: .95rem; font-weight: 500; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
+.textlink:hover { color: var(--accent); border-color: var(--accent); }
+.figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 1.5rem 1.5rem 1.1rem; }
+.figure svg { min-width: 0; }
+.figure .f-line { stroke: var(--rule-strong); stroke-width: 1; fill: none; }
+.figure .f-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.figure .f-key { fill: var(--accent); }
+.figure .f-txt { font-family: var(--sans); font-size: 12.5px; fill: var(--ink); }
+.figure .f-num { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+.figure .f-key-txt { font-family: var(--sans); font-size: 12.5px; font-weight: 600; fill: var(--accent-ink); }
+.figure figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .82rem; color: var(--muted); }
+.figure figcaption b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1rem; color: var(--ink); }
+.index { list-style: none; margin: 4.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--rule-strong); }
+.index li { padding: 1.3rem 1.25rem 1.4rem; border-left: 1px solid var(--rule); }
+.index li:first-child { border-left: 0; padding-left: 0; }
+.index b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 3.8vw, 2.9rem); line-height: 1; font-variant-numeric: tabular-nums; margin-bottom: .45rem; }
+.index span { font-family: var(--sans); font-size: .85rem; color: var(--muted); line-height: 1.4; display: block; }
+@media (max-width: 900px) { .hero .wrap:first-child { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-block: 3.5rem 0; } }
+@media (max-width: 640px) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); } .index li:nth-child(3) { border-left: 0; padding-left: 0; } .index li:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+
+/* sections */
+.section { padding-block: 6rem 0; }
+@media (max-width: 760px) { .section { padding-block: 4rem 0; } }
+.head { max-width: 40rem; margin-bottom: 2.5rem; }
+.head .no { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: block; margin-bottom: .8rem; }
+.head h2 { font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 .7rem; }
+.head p { font-family: var(--sans); font-size: 1rem; color: var(--muted); margin: 0; line-height: 1.55; }
+
+/* who it is for */
+.reader-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+@media (max-width: 900px) { .reader-cols { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+.reader-cols h3 { font-family: var(--sans); font-size: .9rem; font-weight: 600; color: var(--ink); margin: 0 0 .9rem; padding-bottom: .7rem; border-bottom: 1px solid var(--rule-strong); }
+.reader-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink-2); }
+.reader-cols li { padding-left: 1.1rem; position: relative; text-wrap: pretty; }
+.reader-cols li::before { content: ""; position: absolute; left: 0; top: .7em; width: .4rem; height: 1px; background: var(--accent); }
+.why { margin-top: 2.75rem; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; padding: 1.4rem 1.6rem; background: var(--accent-wash); border-radius: 14px; }
+.why b { font-family: var(--sans); font-size: .9rem; font-weight: 600; color: var(--accent); }
+.why p { margin: 0; line-height: 1.55; max-width: 48rem; }
+@media (max-width: 760px) { .why { grid-template-columns: minmax(0, 1fr); gap: .3rem; } }
+
+/* four parts (Apple tiles) */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 2rem 2rem 1.75rem; display: flex; flex-direction: column; min-width: 0; }
+.tile .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; }
+.tile .role { font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--accent); }
+.tile h3 { font-weight: 600; font-size: 2rem; letter-spacing: -.015em; line-height: 1.15; margin: 0 0 .7rem; }
+.tile p { margin: 0 0 1.5rem; color: var(--ink-2); line-height: 1.55; }
+.tile .num { font-variant-numeric: tabular-nums; }
+.more { margin-top: auto; font-family: var(--sans); font-size: .92rem; font-weight: 500; text-decoration: none; }
+.more::after { content: " \203A"; }
+.more:hover { text-decoration: underline; }
+
+/* routes and map */
+.seg-scroll { overflow-x: auto; margin: 0 0 1.25rem; padding-bottom: .25rem; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--rule); }
+.seg button { font-family: var(--sans); font-size: .88rem; font-weight: 500; white-space: nowrap; padding: .5rem 1rem; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 27, 23, .14); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; }
+@media (max-width: 1000px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+.mapbox { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: 1.5rem; overflow-x: auto; min-width: 0; }
+svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.edge { fill: none; stroke: var(--rule-strong); stroke-width: 1.3; transition: opacity .2s, stroke .2s; }
+.edge.on { stroke: var(--accent); stroke-width: 2.2; }
+.node { cursor: pointer; transition: opacity .2s; }
+.node rect.box { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1.2; transition: stroke .2s, fill .2s; }
+.node text { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+.node .meta { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+.node.branch text.lbl { font-weight: 600; font-size: 14px; }
+.node.root text.lbl { font-family: var(--serif); font-weight: 600; font-size: 18px; }
+.node.root rect.box { stroke: var(--ink); stroke-width: 1.6; }
+.node:hover rect.box { stroke: var(--accent); }
+.node.on rect.box { stroke: var(--accent); stroke-width: 1.8; }
+.node.picked rect.box { fill: var(--accent); stroke: var(--accent); }
+.node.picked text { fill: var(--accent-ink); }
+.badge circle { fill: var(--accent); }
+.badge text { fill: var(--accent-ink); font-size: 11px; font-weight: 600; text-anchor: middle; font-family: var(--sans); }
+.dimmed .node:not(.on), .dimmed .edge:not(.on) { opacity: .28; }
+.side { position: sticky; top: 4.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: 1.5rem; font-family: var(--sans); font-size: .92rem; min-width: 0; }
+@media (max-width: 1000px) { .side { position: static; } }
+.side h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.2; margin: 0 0 .3rem; }
+.side .who { color: var(--muted); margin: 0 0 1rem; }
+.side ol { margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .4rem; }
+.side p { margin: 0 0 .75rem; color: var(--ink-2); line-height: 1.5; }
+.detail { border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: .5rem; }
+.detail .where { font-size: .8rem; color: var(--muted); margin: 0 0 .2rem; }
+.detail .name { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; margin: 0 0 .35rem; }
+
+/* route cards (IBM toolkit) */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem; font-family: var(--sans); font-size: .92rem; display: flex; flex-direction: column; min-width: 0; }
+.card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.2; margin: 0 0 .35rem; }
+.card .who { color: var(--muted); margin: 0 0 1.1rem; line-height: 1.45; }
+.meta-line { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.1rem; padding: 0; list-style: none; }
+.meta-line li { font-size: .78rem; font-weight: 500; color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .6rem; font-variant-numeric: tabular-nums; }
+.card details { border-top: 1px solid var(--rule); padding-top: .8rem; margin-bottom: 1.1rem; }
+.card summary { cursor: pointer; color: var(--ink-2); font-weight: 500; }
+.card ol { margin: .7rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.card .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.linkbtn { font: inherit; font-weight: 500; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.linkbtn:hover { text-decoration: underline; }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--rule-strong); max-width: 52rem; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-size: 1.15rem; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--sans); font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--accent); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 1.3rem; color: var(--ink-2); max-width: 44rem; }
+
+/* next steps (IBM) */
+.next { margin-top: 6rem; background: var(--accent-wash); }
+.next .wrap { padding-block: 3.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
+.next h2 { font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.15; margin: 0 0 .5rem; }
+.next p { margin: 0; color: var(--ink-2); max-width: 40rem; }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 760px) { .next .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* footer (Sharplink big type) */
+footer { padding-block: 4.5rem 3rem; }
+.foot-cols { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); gap: 2rem; font-family: var(--sans); font-size: .88rem; }
+.foot-cols h4 { font-size: .85rem; font-weight: 600; margin: 0 0 .8rem; color: var(--ink); }
+.foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.foot-cols a { color: var(--ink-2); text-decoration: none; }
+.foot-cols a:hover { color: var(--accent); }
+.foot-cols p { margin: 0; color: var(--muted); line-height: 1.55; max-width: 24rem; }
+@media (max-width: 900px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-cols > :first-child { grid-column: 1 / -1; } }
+.bigtype { font-family: var(--serif); font-weight: 600; font-size: clamp(3rem, 11.5vw, 10rem); line-height: .92; letter-spacing: -.035em; color: var(--ink); margin: 4rem 0 1.5rem; }
+.bigtype span { color: var(--rule-strong); }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; font-family: var(--sans); font-size: .8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Process Tracing</a>
+    <nav aria-label="Sections"><a href="#who">Who it is for</a><a href="#parts">What is inside</a><a href="#routes">Routes</a><a href="#faq">Questions</a></nav>
+    <a class="pill" data-href="course/lessons/0001-what-process-tracing-is-for.html">Start lesson 1</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Process Tracing, a free course and library</p>
+        <h1 id="hero-h"><span>Trace how a change happened.</span><span>Test whether the evidence holds.</span></h1>
+        <p class="lede">From the hypothesised mechanism to conclusions you can defend, with every statement about what an author says traced to its page or section.</p>
+        <div class="cta">
+          <a class="btn btn-ink" data-href="course/lessons/0001-what-process-tracing-is-for.html">Start lesson 1</a>
+          <a class="textlink" href="#routes">or choose a route</a>
+        </div>
+      </div>
+      <figure class="figure" aria-label="The parts of the repository as steps: learn, design, check, and conclusions that match the evidence">
+        <svg viewBox="0 0 360 236" role="img" aria-labelledby="fig-t"><title id="fig-t">Learn with the course, design with the templates, check with the red team protocol, and reach conclusions that match the evidence</title>
+          <path class="f-line" d="M30 34 V202"/>
+          <g><rect class="f-box" x="52" y="14" width="250" height="40" rx="3"/><text class="f-num" x="66" y="38">01</text><text class="f-txt" x="96" y="38">Learn the method</text></g>
+          <g><rect class="f-box" x="72" y="68" width="250" height="40" rx="3"/><text class="f-num" x="86" y="92">02</text><text class="f-txt" x="116" y="92">Design the study</text></g>
+          <g><rect class="f-box" x="92" y="122" width="250" height="40" rx="3"/><text class="f-num" x="106" y="146">03</text><text class="f-txt" x="136" y="146">Check the report</text></g>
+          <g><rect class="f-key" x="52" y="176" width="290" height="44" rx="3"/><text class="f-key-txt" x="68" y="203">Conclusions that match the evidence</text></g>
+          <circle cx="30" cy="34" r="3.5" fill="var(--ink)"/><circle cx="30" cy="88" r="3.5" fill="var(--ink)"/><circle cx="30" cy="142" r="3.5" fill="var(--ink)"/><circle cx="30" cy="198" r="3.5" fill="var(--accent)"/>
+          <path class="f-line" d="M30 34 H52 M30 88 H72 M30 142 H92"/>
+        </svg>
+        <figcaption><b>Each step, then the next.</b><span>Steps 01 to 03</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="index" aria-label="What the repository holds">
+        <li><b>8</b><span>lessons, each with a reference card</span></li>
+        <li><b>21</b><span>sources, each verified at source</span></li>
+        <li><b>5</b><span>templates and worksheets</span></li>
+        <li><b>30</b><span>red team checks, 10 of them critical</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="no">01</span><h2 id="who-h">Who this is for</h2>
+        <p>Read this first, so you know whether the course fits you and what it expects. New to Process Tracing? Take the <a href="#routes" data-route="learn">Learn Process Tracing from scratch</a> route.</p>
+      </div>
+      <div class="reader-cols">
+        <div>
+          <h3>Who it is for</h3>
+          <ul>
+            <li>M&amp;E officers and evaluators who want to run a Process Tracing evaluation</li>
+            <li>Commissioners and reviewers who need to judge one</li>
+            <li>Students and researchers learning theory-based evaluation</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you need before you start</h3>
+          <ul>
+            <li>Some experience with a theory of change, from building one or working under one</li>
+            <li>Familiarity with basic evaluation terms such as outcome, indicator and assumption</li>
+            <li>No background in Process Tracing. Lesson 5 uses simple arithmetic with probabilities</li>
+            <li>A web browser. Nothing to install or buy</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What the course asks of you</h3>
+          <ul>
+            <li>Eight lessons of about 1,500 to 2,400 words of reading, plus questions, each meant for one or two sittings</li>
+            <li>In each lesson, something to try (a sorter, calculator or chooser), three recall and five apply questions, and a writing task with a model answer</li>
+            <li>Cases in the writing tasks are invented for practice; a few questions use the published Ghana and HANCI evaluations</li>
+            <li>Statements about the method cite a page, so you can check them at the source</li>
+          </ul>
+        </div>
+      </div>
+      <div class="why"><b>What it is built on</b><p>The lessons cite, page by page, only sources the course could read in a free, lawful copy: Punton and Welle (2015a and 2015b), Bennett (2022), Befani (2020b) and the accepted manuscript of Fairfield and Charman (2017). Other works are in the bibliography, marked as not read. Where a lesson reports one of them, it does so through a source that was read, and says so.</p></div>
+      <div class="why"><b>Where it takes you</b><p>The course is an introduction to Process Tracing for people new to the method. Mastery takes more: study of the sources in depth, and application on real evaluations.</p></div>
+      <div class="why"><b>Why it is free</b><p>Much of the Process Tracing literature sits behind journal and book paywalls, and what is free is scattered across many sites. This course puts the method in one structured place, free to use and adapt under CC BY 4.0.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="no">02</span><h2 id="parts-h">What is inside</h2>
+        <p>The course teaches Process Tracing, the templates apply it, the red team protocol checks it, and the bibliography lists every source cited.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile">
+          <div class="top"><span class="role">The course</span><span class="path">course/</span></div>
+          <h3>Learn.</h3>
+          <p>Eight lessons with something to try, scenario questions and a writing task, plus a one-page reference card for each.</p>
+          <a class="more" data-href="course/lessons/0001-what-process-tracing-is-for.html">Start lesson 1</a>
+        </article>
+        <article class="tile">
+          <div class="top"><span class="role">The templates</span><span class="path">templates/</span></div>
+          <h3>Design.</h3>
+          <p>A design template and two sheets for before fieldwork, an updating worksheet for analysis, and a checklist for before a report goes out.</p>
+          <a class="more" data-href="templates/pt-evaluation-design-template.md">Open the design template</a>
+        </article>
+        <article class="tile">
+          <div class="top"><span class="role">The red team protocol</span><span class="path">red-team/</span></div>
+          <h3>Check.</h3>
+          <p><span class="num">30</span> checks, <span class="num">10</span> of them critical, for a design or a draft report, following the five steps and ending with five verification questions and a verdict.</p>
+          <a class="more" data-href="red-team/pt-red-team-protocol.md">Open the protocol</a>
+        </article>
+        <article class="tile">
+          <div class="top"><span class="role">The bibliography</span><span class="path">bibliography/</span></div>
+          <h3>Read further.</h3>
+          <p><span class="num">21</span> sources in six sections, each checked at the publisher, repository or Crossref, with BibTeX, a CSV and an errata page.</p>
+          <a class="more" data-href="bibliography/annotated-bibliography.md">Open the bibliography</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="routes" aria-labelledby="routes-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="no">03</span><h2 id="routes-h">Choose a route</h2>
+        <p>Each route is an order of work for one kind of reader. The map lights up the steps in order. Select any box to see what it holds.</p>
+      </div>
+      <div class="seg-scroll"><div class="seg" id="picker" role="group" aria-labelledby="routes-h"></div></div>
+      <div class="workspace">
+        <div class="mapbox"><svg id="map" role="group" aria-label="Tree of the repository: course, bibliography, templates, red team protocol and repository files"></svg></div>
+        <aside class="side" id="side" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="all" aria-labelledby="all-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="no">04</span><h2 id="all-h">Every route at a glance</h2>
+        <p>The same six routes as cards, for reading on a phone or printing.</p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head"><span class="no">05</span><h2 id="faq-h">Questions</h2></div>
+      <div class="faq">
+        <details><summary>Do I need to know Process Tracing already?</summary><p>No. Some experience with a theory of change helps. Lesson 1 starts from what Process Tracing is for, and each later lesson builds on the ones before.</p></details>
+        <details><summary>Why do the lessons cite so few sources?</summary><p>A statement about what an author says is cited to a page only if the course could read that source in a free, lawful copy. Five such sources carry the lessons. Other works, including several of the method's main books and articles, are in the bibliography with a note that they were not read for this course. Where a lesson reports one of them, it does so through a source that was read, and says so.</p></details>
+        <details><summary>How were the sources checked?</summary><p>Each source enters the bibliography only after its title, authors, year and pages are confirmed at the publisher, a repository or Crossref. Sources that cannot yet be confirmed wait in a verification queue. Citation details that differ between sources are recorded on the errata page, with the version used here and why.</p></details>
+        <details><summary>Can I use it offline?</summary><p>Yes. On GitHub, choose Code, then Download ZIP. Unzip the folder and open this page or any lesson in your browser. Keep the folder structure as it is, so each page finds its stylesheet, fonts and scripts.</p></details>
+        <details><summary>Can I reuse it in my own training?</summary><p>Yes. Written material is under CC BY 4.0, so you may share and adapt it, including commercially, if you give credit. Code is under MIT, and the fonts under the SIL Open Font License. Material quoted from other authors stays under its own licence.</p></details>
+        <details><summary>How do I report an error or suggest a source?</summary><p>Open an issue on the repository, saying which page and what should change. Rights holders who want a quoted passage changed will see it shortened, paraphrased or removed within seven days.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div>
+        <h2 id="next-h">Help keep it accurate</h2>
+        <p>Found a citation error, or a statement that does not match its page? Those are the most useful reports.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-accent" href="https://github.com/wenareeba/process-tracing/issues" target="_blank" rel="noopener">Open an issue</a>
+        <a class="btn btn-ghost" data-href="README.md">Read the README</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><p>A course and library for Process Tracing in evaluation. Lesson and card links open as web pages; other links open the files on GitHub. Companion courses: <a href="https://wenareeba.github.io/outcome-harvesting/">Outcome Harvesting</a> and <a href="https://wenareeba.github.io/contribution-analysis/">Contribution Analysis</a>.</p></div>
+      <div><h4>Course</h4><ul><li><a data-href="course/lessons/0001-what-process-tracing-is-for.html">Lesson 1</a></li><li><a data-href="course/reference/0001-pt-core.html">PT core card</a></li><li><a data-href="templates/README.md">Templates</a></li><li><a data-href="red-team/pt-red-team-protocol.md">Red team protocol</a></li></ul></div>
+      <div><h4>Library</h4><ul><li><a data-href="bibliography/annotated-bibliography.md">Bibliography</a></li><li><a data-href="bibliography/errata.md">Errata</a></li><li><a data-href="bibliography/references.bib">BibTeX</a></li><li><a data-href="bibliography/verification-queue.md">Verification queue</a></li></ul></div>
+      <div><h4>Repository</h4><ul><li><a data-href="README.md">README</a></li><li><a data-href="LICENSE">Content licence</a></li><li><a data-href="LICENSE-CODE">Code licence</a></li><li><a data-href="course/assets/fonts/README.md">Fonts</a></li></ul></div>
+    </div>
+    <p class="bigtype" aria-hidden="true">Process <span>Tracing</span></p>
+    <div class="legal"><span>Written material CC BY 4.0. Code MIT.</span><span>2026</span></div>
+  </div>
+</footer>
+
+<script>
+const REPO = "https://github.com/wenareeba/process-tracing/blob/main/";
+const isPage = p => /\.html$/.test(p);
+const href = p => isPage(p) ? p : REPO + p;
+const N = [
+  {id:"root", label:"Process Tracing", g:"root", href:"README.md", note:"Start at the README: what Process Tracing is, who the repository is for, and links to every lesson as a web page."},
+  {id:"course", label:"Course", sub:"course/", g:"course", p:"root", note:"Eight lessons. Each has five short sections, something to try, three recall and five apply questions, a writing task with a model answer, and a one-page reference card."},
+  {id:"l1", label:"1 · What it is for", g:"course", p:"course", href:"course/lessons/0001-what-process-tracing-is-for.html", note:"One case, a generative view of causality, why evaluators use it, the detective analogy, and what it cannot do."},
+  {id:"l2", label:"2 · Mechanisms and variants", g:"course", p:"course", href:"course/lessons/0002-mechanisms-and-variants.html", note:"What a case is, opening the black box, the parts of a mechanism, how a mechanism differs from a theory of change, and three variants."},
+  {id:"l3", label:"3 · Evidence and the four tests", g:"course", p:"course", href:"course/lessons/0003-evidence-and-the-four-tests.html", note:"Evidence weighed, not counted; certainty and uniqueness; the four tests as published; tests in an evaluation; and Bennett's reading of the tests as points on a continuum."},
+  {id:"l4", label:"4 · Rival explanations", g:"course", p:"course", href:"course/lessons/0004-rival-explanations.html", note:"Why rivals matter, where they come from, the standard confounders for programme outcomes, equal scrutiny, and rivals in practice."},
+  {id:"l5", label:"5 · Bayesian updating", g:"course", p:"course", href:"course/lessons/0005-bayesian-updating.html", note:"Priors, likelihoods and posteriors, the likelihood ratio, several pieces of evidence, and how far to formalise. With an updating calculator."},
+  {id:"l6", label:"6 · Designing an evaluation", g:"course", p:"course", href:"course/lessons/0006-designing-a-pt-evaluation.html", note:"The five steps from mechanism to conclusions, deciding evidence in advance, when to start and stop, other designs, and what conclusions can claim."},
+  {id:"l7", label:"7 · Critiques and limits", g:"course", p:"course", href:"course/lessons/0007-critiques-and-limits.html", note:"Practical limits, judgement and bias, caveats on explicit Bayesian analysis, and a published critique of the tests, reported without taking a side."},
+  {id:"l8", label:"8 · Among related approaches", g:"course", p:"course", href:"course/lessons/0008-related-approaches.html", note:"Four views of causality, realist evaluation, contribution analysis, experiments and comparisons, and the companion courses."},
+  {id:"cards", label:"Reference cards (8)", sub:"course/reference/", g:"course", p:"course", href:"course/reference/0001-pt-core.html", note:"One page per lesson for quick recall. The PT core card is the one to keep open."},
+
+  {id:"bib", label:"Bibliography", sub:"bibliography/", g:"bib", p:"root", note:"21 verified sources in six sections, each checked at the publisher, repository or Crossref. Notes say which were read for the course."},
+  {id:"start", label:"Where to start (5 reads)", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"Punton and Welle (2015a and 2015b), Bennett (2022), Befani (2020b), and Fairfield and Charman (2017). All free to read."},
+  {id:"s1", label:"§1 Foundations", sub:"3 sources", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"Process Tracing in political science."},
+  {id:"s2", label:"§2 Tests and Bayes", sub:"5 sources", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"The tests, rival explanations and Bayesian reasoning."},
+  {id:"s3", label:"§3 In evaluation", sub:"9 sources", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"Process Tracing applied to programme and impact evaluation."},
+  {id:"s4", label:"§4 Applications", sub:"none yet", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"Published process tracing evaluations. Left empty for now; suggestions are welcome through an issue."},
+  {id:"s5", label:"§5 Critiques and debate", sub:"1 source", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"Published critiques only."},
+  {id:"s6", label:"§6 Related approaches", sub:"3 sources", g:"bib", p:"bib", href:"bibliography/annotated-bibliography.md", note:"Contribution Analysis and Outcome Harvesting, the methods in the two companion courses."},
+  {id:"bibtex", label:"BibTeX and CSV", g:"bib", p:"bib", href:"bibliography/references.bib", note:"references.bib for reference managers; sources.csv for filtering. Both are built from one script; the CSV also lists the queued sources, marked L."},
+  {id:"errata", label:"Errata (7)", g:"bib", p:"bib", href:"bibliography/errata.md", note:"Citation details that differ between sources, with the version this repository uses and why."},
+  {id:"queue", label:"Verification queue (3)", g:"bib", p:"bib", href:"bibliography/verification-queue.md", note:"Sources held back until their details can be confirmed."},
+
+  {id:"tpl", label:"Templates", sub:"templates/", g:"tpl", p:"root", note:"Five tools for designing and checking a Process Tracing evaluation. The templates README gives the pages each is built on."},
+  {id:"design", label:"Design template", g:"tpl", p:"tpl", href:"templates/pt-evaluation-design-template.md", note:"The question, case, variant, mechanism, rival explanations, evidence sources and timeline, set out before fieldwork."},
+  {id:"mech", label:"Mechanism sheet", g:"tpl", p:"tpl", href:"templates/mechanism-specification-sheet.csv", note:"Each part of the mechanism as who acts and what they do, with the traces it should leave."},
+  {id:"evid", label:"Evidence plan", g:"tpl", p:"tpl", href:"templates/evidence-plan.csv", note:"The evidence for each part, and how likely it is if the explanation holds or does not."},
+  {id:"upd", label:"Updating worksheet", g:"tpl", p:"tpl", href:"templates/updating-worksheet.md", note:"Work out in numbers how far a piece of evidence should move confidence."},
+  {id:"chk", label:"Report checklist", g:"tpl", p:"tpl", href:"templates/pt-report-checklist.md", note:"A short check before a report goes out."},
+
+  {id:"red", label:"Red team protocol", sub:"red-team/", g:"red", p:"root", href:"red-team/pt-red-team-protocol.md", note:"30 checks, 10 of them critical, for a design or a draft report."},
+  {id:"steps", label:"Step checks (Steps 1 to 5)", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"One block of checks per step, from the mechanism to the conclusions."},
+  {id:"claims", label:"The claims (C checks)", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"Do the claims match the evidence and stay within what Process Tracing can show?"},
+  {id:"fiveq", label:"Five verification questions", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"Questions designed to expose errors, omissions and overclaims."},
+  {id:"verdict", label:"Verdict", g:"red", p:"red", href:"red-team/pt-red-team-protocol.md", note:"How to grade the report, including when it should not be presented as Process Tracing."},
+
+  {id:"repo", label:"Repo files", g:"repo", p:"root", note:"What you need to reuse the material."},
+  {id:"readme", label:"README", g:"repo", p:"repo", href:"README.md", note:"Overview, start-here table, links to every lesson as a web page, rights and licences."},
+  {id:"lic", label:"Licences", sub:"CC BY 4.0 · MIT", g:"repo", p:"repo", href:"LICENSE", note:"Written material under CC BY 4.0; the bibliography script and page code under MIT."},
+  {id:"fonts", label:"Fonts note", sub:"SIL OFL", g:"repo", p:"repo", href:"course/assets/fonts/README.md", note:"The self-hosted fonts and their licence."},
+];
+const PATHS = [
+  {id:"learn", name:"Learn Process Tracing from scratch", who:"people new to Process Tracing, or coming back to it", steps:["l1","l2","l3","l4","l5","l6","l7","l8","cards"],
+   tip:"One lesson at a time, in order. Each builds on the ones before, and each has a card to keep open."},
+  {id:"design", name:"Design an evaluation", who:"an evaluator with a study about to start", steps:["l2","l4","l6","design","mech","evid","steps"],
+   tip:"Lessons 2, 4 and 6 cover mechanisms, rivals and the five steps. Then fill the template and its sheets, and check the design against the step checks before fieldwork."},
+  {id:"review", name:"Review a report", who:"a commissioner, reviewer or peer", steps:["cards","red","steps","claims","fiveq","verdict","chk","l7"],
+   tip:"Keep the PT core card open, run the protocol in order, then read lesson 7 for the limits a report should already acknowledge."},
+  {id:"weigh", name:"Weigh evidence", who:"anyone asking how strong a piece of evidence is", steps:["l3","l5","upd","evid","s2","l7"],
+   tip:"Lesson 3 covers the tests as published, lesson 5 the Bayesian reading. The worksheet puts numbers on one or several pieces of evidence; lesson 7 sets out the caveats."},
+  {id:"read", name:"Find the right reading", who:"students and researchers", steps:["start","s1","s2","s3","s5","s6","errata","bibtex"],
+   tip:"Start with the five free reads, then go section by section. Check the errata before you cite."},
+  {id:"reuse", name:"Reuse the material", who:"trainers and anyone adapting the course", steps:["readme","lic","fonts","queue"],
+   tip:"Reuse under the licences, credit the course, and check the queue for sources not yet confirmed."},
+];
+const byId = Object.fromEntries(N.map(n => [n.id, n]));
+const W = 850, rowH = 32, X = [12, 236, 486], BW = [196, 204, 316];
+const branches = N.filter(n => n.p === "root"), pos = {};
+let y = 26;
+branches.forEach(b => {
+  const kids = N.filter(n => n.p === b.id), top = y;
+  kids.forEach(k => { pos[k.id] = {x: X[2], y}; y += rowH; });
+  pos[b.id] = {x: X[1], y: (top + y - rowH) / 2};
+  y += 18;
+});
+const H = y + 6;
+pos.root = {x: X[0], y: (pos[branches[0].id].y + pos[branches[branches.length - 1].id].y) / 2};
+const svg = document.getElementById("map");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a, parent) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; };
+const depth = n => n.id === "root" ? 0 : n.p === "root" ? 1 : 2;
+const edges = {}, nodes = {};
+N.forEach(n => {
+  if (!n.p) return;
+  const a = pos[n.p], b = pos[n.id], sx = a.x + BW[depth(byId[n.p])], mx = (sx + b.x) / 2;
+  edges[n.id] = el("path", {class: "edge", d: `M${sx},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`});
+});
+N.forEach(n => {
+  const d = depth(n), p = pos[n.id], w = BW[d], h = d === 2 ? 26 : d === 1 ? 40 : 46;
+  const g = el("g", {class: "node " + ["root", "branch", "leaf"][d], transform: `translate(${p.x},${p.y - h / 2})`, tabindex: 0, role: "button", "aria-label": n.label});
+  el("rect", {class: "box", width: w, height: h, rx: d === 2 ? 6 : 8}, g);
+  const two = d < 2 && n.sub;
+  el("text", {class: "lbl", x: 12, y: d === 2 ? 17.5 : two ? 17 : h / 2 + 6}, g).textContent = n.label;
+  if (n.sub) el("text", d === 2 ? {class: "meta", x: w - 10, y: 17.5, "text-anchor": "end"} : {class: "meta", x: 12, y: 32}, g).textContent = n.sub;
+  const bd = el("g", {class: "badge", transform: `translate(${w + 13},${h / 2})`, visibility: "hidden"}, g);
+  el("circle", {r: 10}, bd); const bt = el("text", {y: 4}, bd);
+  nodes[n.id] = {g, bd, bt};
+  const pick = () => { current.node = n.id; draw(); };
+  g.addEventListener("click", pick);
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+});
+const label = n => n.label.replace(/^(\d) · /, "Lesson $1: ");
+const ext = p => isPage(p) ? "" : ' target="_blank" rel="noopener"';
+const link = n => n.href ? `<a href="${href(n.href)}"${ext(n.href)}>${label(n)}</a>` : label(n);
+document.querySelectorAll("[data-href]").forEach(a => { a.href = href(a.dataset.href); if (!isPage(a.dataset.href)) { a.target = "_blank"; a.rel = "noopener"; } });
+const side = document.getElementById("side");
+const current = {route: "learn", node: null};
+function draw() {
+  const R = PATHS.find(p => p.id === current.route);
+  svg.classList.toggle("dimmed", !!R);
+  Object.values(nodes).forEach(o => { o.g.classList.remove("on", "picked"); o.bd.setAttribute("visibility", "hidden"); o.bt.textContent = ""; });
+  Object.values(edges).forEach(e => e.classList.remove("on"));
+  let html = "";
+  if (R) {
+    nodes.root.g.classList.add("on");
+    R.steps.forEach((s, i) => {
+      let q = byId[s]; nodes[s].g.classList.add("on");
+      while (q.p) { nodes[q.p].g.classList.add("on"); edges[q.id].classList.add("on"); q = byId[q.p]; }
+      const o = nodes[s]; o.bd.setAttribute("visibility", "visible"); o.bt.textContent = o.bt.textContent ? o.bt.textContent + "," + (i + 1) : String(i + 1);
+    });
+    html = `<h3>${R.name}</h3><p class="who">For ${R.who}</p><ol>${R.steps.map(s => `<li>${link(byId[s])}</li>`).join("")}</ol><p>${R.tip}</p>`;
+  } else {
+    html = `<h3>No route selected</h3><p>Pick a route above, or select any box in the map.</p>`;
+  }
+  if (current.node) {
+    const n = byId[current.node]; nodes[n.id].g.classList.add("picked");
+    html += `<div class="detail"><p class="where">${n.p ? (n.p === "root" ? "Repository" : byId[n.p].label) : "Repository"}</p><p class="name">${link(n)}</p><p>${n.note}</p></div>`;
+  }
+  side.innerHTML = html;
+  document.querySelectorAll("#picker button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === current.route)));
+}
+function choose(id) { current.route = id; current.node = null; draw(); }
+const picker = document.getElementById("picker");
+PATHS.forEach(p => {
+  const b = document.createElement("button"); b.type = "button"; b.dataset.r = p.id; b.textContent = p.name;
+  b.addEventListener("click", () => { current.route = current.route === p.id ? null : p.id; current.node = null; draw(); });
+  picker.appendChild(b);
+});
+const first = id => label(byId[PATHS.find(p => p.id === id).steps[0]]);
+document.getElementById("cards").innerHTML = PATHS.map(p => {
+  const n0 = byId[p.steps[0]];
+  return `<article class="card"><h3>${p.name}</h3><p class="who">For ${p.who}</p>
+  <ul class="meta-line"><li>${p.steps.length} steps</li><li>Starts with ${first(p.id)}</li></ul>
+  <details><summary>See the steps</summary><ol>${p.steps.map(s => `<li>${link(byId[s])}</li>`).join("")}</ol></details>
+  <div class="actions">${n0.href ? `<a class="more" href="${href(n0.href)}"${ext(n0.href)}>Start the route</a>` : ""}<button type="button" class="linkbtn" data-show="${p.id}">Show on the map</button></div></article>`;
+}).join("");
+document.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => { choose(b.dataset.show); document.getElementById("routes").scrollIntoView(); }));
+document.querySelectorAll("[data-route]").forEach(a => a.addEventListener("click", () => choose(a.dataset.route)));
+draw();
+</script>
+</body>
+</html>

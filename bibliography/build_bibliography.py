@@ -20,7 +20,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-NOT_READ = "Not read for this course: no lawful copy was available to it."
+NOT_READ = "Not read for this course, so no lesson cites its pages."
 
 # key, bibtype, authors (BibTeX "and" form), year, title, container, volume, issue, pages, doi, url, status, section, note
 SOURCES = [
@@ -91,7 +91,7 @@ SECTIONS = {
     "1": ("Foundations in political science", "Where process tracing was developed as a method. Only Collier (2011) has a free copy, posted by its author."),
     "2": ("Tests, rival explanations and Bayesian reasoning", "How evidence is weighed, how rival explanations relate, and how Bayesian updating works."),
     "3": ("Process Tracing in evaluation", "Guides and arguments written for evaluators. Most of the course's page citations come from here."),
-    "4": ("Applications", "Published process tracing evaluations. None listed yet; suggestions are welcome through the issue form."),
+    "4": ("Applications", "Published process tracing evaluations. None listed yet; suggestions are welcome through an issue."),
     "5": ("Critiques and debate", "Published criticism of the method. A small literature so far."),
     "6": ("Related approaches", "Contribution Analysis and Outcome Harvesting, the methods in the two companion courses."),
 }
