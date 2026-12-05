@@ -2,6 +2,7 @@
 
 [![Content licence: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24856255.svg)](https://doi.org/10.5281/zenodo.24856255)
 
 A free, page-cited course on Process Tracing for evaluators: eight lessons, design templates, a red team protocol for checking a Process Tracing design or draft report before sign-off, and a verified bibliography. Trace how a change happened, and test whether the evidence holds.
 
@@ -103,7 +104,9 @@ Corrections and suggestions are welcome. If a statement does not match its page,
 
 ## How to cite
 
-Suggested credit: Wenareeba, Morris. (2026). *Process Tracing: Course, Bibliography, Templates and Red Team Protocol*. https://github.com/wenareeba/process-tracing
+Suggested credit: Wenareeba, Morris. (2026). *Process Tracing: Course, Bibliography, Templates and Red Team Protocol*. Zenodo. https://doi.org/10.5281/zenodo.24856255
+
+This DOI covers all versions and always resolves to the latest. To cite version 1.0.0 exactly, use https://doi.org/10.5281/zenodo.24856256.
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button uses it. Changes are logged in the [changelog](CHANGELOG.md).
 

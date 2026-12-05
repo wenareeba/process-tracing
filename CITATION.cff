@@ -5,6 +5,14 @@ title: "Process Tracing: Course, Bibliography, Templates and Red Team Protocol"
 authors:
   - family-names: Wenareeba
     given-names: Morris
+doi: "10.5281/zenodo.24856255"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24856255"
+    description: "All versions on Zenodo; resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.24856256"
+    description: "Version 1.0.0"
 repository-code: "https://github.com/wenareeba/process-tracing"
 url: "https://github.com/wenareeba/process-tracing"
 abstract: >-

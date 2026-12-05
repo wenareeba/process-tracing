@@ -2,7 +2,7 @@
 
 ## Version 1.0.0 (2026-12-05)
 
-First release.
+First release, archived on Zenodo with DOI 10.5281/zenodo.24856256. The all-versions DOI is 10.5281/zenodo.24856255.
 
 - Eight lessons, each with five short sections, something to try (a sorter in every lesson, an updating calculator in lesson 5 and a design chooser in lesson 6), three recall and five apply questions, and a writing task with a model answer.
 - Eight one-page reference cards, one per lesson.
